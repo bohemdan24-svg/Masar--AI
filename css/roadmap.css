@@ -1,0 +1,19 @@
+/* ==========================================
+        ROADMAP PAGE
+========================================== */
+
+
+.roadmap{
+
+    padding:80px 0;
+
+    background:#f5f8ff;
+
+}
+
+
+.road-item:hover{
+
+    transform:translateY(-8px);
+
+}

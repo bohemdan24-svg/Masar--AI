@@ -1,0 +1,1005 @@
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap');
+
+
+/* ==========================================
+              MASAR AI V3
+          Professional UI Design
+========================================== */
+
+
+/* RESET */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Cairo', sans-serif;
+}
+
+
+html{
+    scroll-behavior:smooth;
+}
+
+
+body{
+
+    background:#050816;
+    color:#ffffff;
+    overflow-x:hidden;
+
+}
+
+
+a{
+
+    text-decoration:none;
+    color:inherit;
+
+}
+
+
+ul{
+
+    list-style:none;
+
+}
+
+
+
+/* VARIABLES */
+
+
+:root{
+
+    --primary:#00C8FF;
+
+    --secondary:#4F8CFF;
+
+    --dark:#050816;
+
+    --card:#0c1226;
+
+    --text:#ffffff;
+
+    --gray:#aab3c5;
+
+}
+
+
+
+/* =========================
+          NAVBAR
+========================= */
+
+
+header{
+
+    width:100%;
+    position:fixed;
+    top:0;
+    right:0;
+    z-index:1000;
+
+}
+
+
+
+.navbar{
+
+    width:90%;
+    margin:auto;
+    height:80px;
+
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+
+    backdrop-filter:blur(10px);
+
+}
+
+
+
+.logo{
+
+    font-size:30px;
+    font-weight:800;
+
+}
+
+
+.logo span{
+
+    color:var(--primary);
+
+}
+
+
+
+.nav-links{
+
+    display:flex;
+    gap:35px;
+
+}
+
+
+
+.nav-links a{
+
+    font-size:16px;
+    transition:.3s;
+
+}
+
+
+
+.nav-links a:hover{
+
+    color:var(--primary);
+
+}
+
+
+
+.menu-btn{
+
+    display:none;
+    font-size:28px;
+    cursor:pointer;
+
+}
+
+
+
+
+/* =========================
+          HERO SECTION
+========================= */
+
+
+.hero{
+
+    min-height:100vh;
+
+    width:90%;
+    margin:auto;
+
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+
+    padding-top:100px;
+
+}
+
+
+
+.hero-content{
+
+    width:50%;
+
+}
+
+
+
+.hero-content h1{
+
+    font-size:55px;
+
+    line-height:1.5;
+
+    font-weight:800;
+
+}
+
+
+
+.hero-content h1 span{
+
+    color:var(--primary);
+
+}
+
+
+
+.hero-content p{
+
+    margin:25px 0;
+
+    color:var(--gray);
+
+    font-size:20px;
+
+    line-height:1.8;
+
+}
+
+
+
+.btn-primary{
+
+    display:inline-block;
+
+    padding:15px 35px;
+
+    border-radius:50px;
+
+    background:linear-gradient(
+        135deg,
+        var(--primary),
+        var(--secondary)
+    );
+
+
+    color:white;
+
+    font-weight:700;
+
+    transition:.3s;
+
+}
+
+
+
+.btn-primary:hover{
+
+    transform:translateY(-5px);
+
+    box-shadow:0 10px 30px rgba(0,200,255,.3);
+
+}
+
+
+
+
+/* HERO IMAGE */
+
+
+.hero-image{
+
+    width:40%;
+
+    display:flex;
+
+    justify-content:center;
+
+}
+
+
+
+.ai-circle{
+
+    width:350px;
+
+    height:350px;
+
+    border-radius:50%;
+
+    background:
+    radial-gradient(
+        circle,
+        var(--primary),
+        transparent 70%
+    );
+
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+
+    animation:float 4s infinite ease-in-out;
+
+}
+
+
+
+.ai-circle i{
+
+    font-size:120px;
+
+    color:white;
+
+}
+
+
+
+@keyframes float{
+
+
+    0%,100%{
+
+        transform:translateY(0);
+
+    }
+
+
+    50%{
+
+        transform:translateY(-20px);
+
+    }
+
+
+}
+
+
+
+
+/* =========================
+        SECTION TITLE
+========================= */
+
+
+.section-title{
+
+    text-align:center;
+
+    width:80%;
+
+    margin:100px auto 50px;
+
+}
+
+
+.section-title h2{
+
+    font-size:40px;
+
+    font-weight:800;
+
+    margin-bottom:15px;
+
+}
+
+
+.section-title p{
+
+    color:var(--gray);
+
+    font-size:18px;
+
+}
+
+
+
+
+/* =========================
+          ABOUT
+========================= */
+
+
+.about,
+.features,
+.how,
+.contact{
+
+    width:90%;
+
+    margin:auto;
+
+}
+
+
+
+.about-container{
+
+    display:grid;
+
+    grid-template-columns:repeat(3,1fr);
+
+    gap:30px;
+
+}
+
+
+
+.about-card{
+
+    background:var(--card);
+
+    padding:35px 25px;
+
+    border-radius:20px;
+
+    text-align:center;
+
+    transition:.3s;
+
+    border:1px solid rgba(255,255,255,.05);
+
+}
+
+
+
+.about-card:hover{
+
+    transform:translateY(-10px);
+
+    border-color:var(--primary);
+
+}
+
+
+
+.about-card i{
+
+    font-size:45px;
+
+    color:var(--primary);
+
+    margin-bottom:20px;
+
+}
+
+
+
+.about-card h3{
+
+    font-size:24px;
+
+    margin-bottom:15px;
+
+}
+
+
+
+.about-card p{
+
+    color:var(--gray);
+
+    line-height:1.8;
+
+}
+
+
+
+
+/* =========================
+          FEATURES
+========================= */
+
+
+.features-grid{
+
+    display:grid;
+
+    grid-template-columns:repeat(3,1fr);
+
+    gap:30px;
+
+}
+
+
+
+.feature-box{
+
+    background:var(--card);
+
+    padding:35px;
+
+    border-radius:20px;
+
+    text-align:center;
+
+    transition:.3s;
+
+}
+
+
+
+.feature-box:hover{
+
+    transform:translateY(-8px);
+
+}
+
+
+
+.feature-box i{
+
+    font-size:45px;
+
+    color:var(--secondary);
+
+    margin-bottom:20px;
+
+}
+
+
+
+.feature-box h3{
+
+    font-size:23px;
+
+    margin-bottom:15px;
+
+}
+
+
+
+.feature-box p{
+
+    color:var(--gray);
+
+    line-height:1.8;
+
+}
+
+
+
+
+/* =========================
+          HOW IT WORKS
+========================= */
+
+
+.steps-container{
+
+    display:grid;
+
+    grid-template-columns:repeat(3,1fr);
+
+    gap:30px;
+
+    margin-bottom:80px;
+
+}
+
+
+
+.step{
+
+    background:var(--card);
+
+    padding:35px 25px;
+
+    border-radius:20px;
+
+    text-align:center;
+
+    position:relative;
+
+    transition:.3s;
+
+}
+
+
+
+.step:hover{
+
+    transform:translateY(-10px);
+
+}
+
+
+
+.step-number{
+
+    position:absolute;
+
+    top:15px;
+
+    right:20px;
+
+    width:35px;
+
+    height:35px;
+
+    border-radius:50%;
+
+    background:var(--primary);
+
+    color:#050816;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    font-weight:800;
+
+}
+
+
+
+.step i{
+
+    font-size:45px;
+
+    color:var(--primary);
+
+    margin:20px 0;
+
+}
+
+
+
+.step h3{
+
+    font-size:24px;
+
+    margin-bottom:15px;
+
+}
+
+
+
+.step p{
+
+    color:var(--gray);
+
+    line-height:1.8;
+
+}
+
+
+
+
+/* =========================
+          CONTACT
+========================= */
+
+
+.contact-box{
+
+    background:var(--card);
+
+    padding:40px;
+
+    border-radius:25px;
+
+    display:flex;
+
+    justify-content:center;
+
+    gap:80px;
+
+    margin-bottom:80px;
+
+}
+
+
+
+.contact-box div{
+
+    text-align:center;
+
+}
+
+
+
+.contact-box i{
+
+    color:var(--primary);
+
+    font-size:35px;
+
+    margin-bottom:15px;
+
+}
+
+
+
+.contact-box p{
+
+    color:var(--gray);
+
+}
+
+
+
+
+/* =========================
+          FOOTER
+========================= */
+
+
+footer{
+
+    background:#030510;
+
+    padding:40px 5% 20px;
+
+    text-align:center;
+
+}
+
+
+
+.footer-content h2{
+
+    font-size:32px;
+
+}
+
+
+
+.footer-content h2 span{
+
+    color:var(--primary);
+
+}
+
+
+
+.footer-content p{
+
+    color:var(--gray);
+
+    margin:15px 0;
+
+}
+
+
+
+.social-icons{
+
+    display:flex;
+
+    justify-content:center;
+
+    gap:20px;
+
+}
+
+
+
+.social-icons a{
+
+    width:45px;
+
+    height:45px;
+
+    border-radius:50%;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    background:var(--card);
+
+    transition:.3s;
+
+}
+
+
+
+.social-icons a:hover{
+
+    color:var(--primary);
+
+    transform:translateY(-5px);
+
+}
+
+
+
+.copyright{
+
+    margin-top:25px;
+
+    color:#777;
+
+    font-size:14px;
+
+}
+
+
+
+
+/* =========================
+        RESPONSIVE DESIGN
+========================= */
+
+
+@media(max-width:992px){
+
+
+    .hero{
+
+        flex-direction:column;
+
+        text-align:center;
+
+        padding-top:140px;
+
+    }
+
+
+
+    .hero-content{
+
+        width:100%;
+
+    }
+
+
+
+    .hero-content h1{
+
+        font-size:42px;
+
+    }
+
+
+
+    .hero-content p{
+
+        font-size:18px;
+
+    }
+
+
+
+    .hero-image{
+
+        width:100%;
+
+        margin-top:50px;
+
+    }
+
+
+
+    .ai-circle{
+
+        width:280px;
+
+        height:280px;
+
+    }
+
+
+
+    .about-container,
+    .features-grid,
+    .steps-container{
+
+        grid-template-columns:1fr;
+
+    }
+
+
+
+    .contact-box{
+
+        flex-direction:column;
+
+        gap:35px;
+
+    }
+
+
+
+}
+
+
+
+
+@media(max-width:768px){
+
+
+
+    .navbar{
+
+        width:85%;
+
+    }
+
+
+
+    .nav-links{
+
+        position:absolute;
+
+        top:80px;
+
+        right:0;
+
+        width:100%;
+
+        background:#050816;
+
+        flex-direction:column;
+
+        align-items:center;
+
+        padding:30px 0;
+
+        display:none;
+
+    }
+
+
+
+    .nav-links.active{
+
+        display:flex;
+
+    }
+
+
+
+    .menu-btn{
+
+        display:block;
+
+    }
+
+
+
+    .hero-content h1{
+
+        font-size:34px;
+
+    }
+
+
+
+    .section-title h2{
+
+        font-size:32px;
+
+    }
+
+
+
+    .about,
+    .features,
+    .how,
+    .contact{
+
+        width:85%;
+
+    }
+
+
+
+}
+
+
+
+@media(max-width:480px){
+
+
+    .logo{
+
+        font-size:24px;
+
+    }
+
+
+
+    .hero-content h1{
+
+        font-size:28px;
+
+    }
+
+
+
+    .btn-primary{
+
+        padding:12px 25px;
+
+    }
+
+
+
+    .ai-circle i{
+
+        font-size:80px;
+
+    }
+
+
+
+}

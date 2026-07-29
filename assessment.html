@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Masar AI | الاختبار الذكي</title>
+
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Masar AI | الاختبار الذكي</title>
+
+
+<!-- Google Fonts -->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap"
+rel="stylesheet">
+
+
+<!-- Font Awesome -->
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+
+<!-- Main CSS -->
+
+<link rel="stylesheet" href="css/style.css">
+
+
+<!-- Career CSS -->
+
+<link rel="stylesheet" href="css/career.css">
+
+
+</head>
+
+<body>
+
+<section class="assessment">
+
+<div class="container">
+
+<div class="assessment-box">
+
+<h1>🧠 اختبار تحديد المسار المهني</h1>
+
+<p>
+أجب عن مجموعة من الأسئلة وسيقوم Masar AI بتحليل اهتماماتك
+ومهاراتك ثم يقترح أفضل مجال يناسبك.
+</p>
+
+<div class="progress">
+
+<div id="progressBar"></div>
+
+</div>
+
+<div class="progress-text">
+
+<span id="progressValue">0%</span>
+
+</div>
+
+<div class="question-box">
+
+<h2 id="question"></h2>
+
+<div id="answers" class="answers"></div>
+
+<div class="assessment-buttons">
+
+<button id="nextBtn" class="btn">
+
+التالي →
+
+</button>
+
+</div>
+
+</div>
+
+<div class="result-box" id="resultBox">
+
+<h2>🎉 تم الانتهاء من التحليل</h2>
+
+<p>المسار المهني المناسب لك</p>
+
+<div class="career-result-header">
+
+    <div id="careerIcon" class="career-icon">
+        💻
+    </div>
+
+    <h1 id="careerResult"></h1>
+
+</div><div class="career-summary">
+
+    <div class="summary-card">
+
+        <span>🎯 نسبة التوافق</span>
+
+        <h2 id="matchPercent">100%</h2>
+
+    </div>
+
+    <div class="summary-card">
+
+        <span>⏳ مدة التعلم</span>
+
+        <h2 id="learningTime">--</h2>
+
+    </div>
+
+    <div class="summary-card">
+
+        <span>📈 الطلب بالسوق</span>
+
+        <h2 id="careerDemand">★★★★★</h2>
+
+    </div>
+
+    <div class="summary-card">
+
+        <span>💰 متوسط الراتب</span>
+
+        <h2 id="careerSalary">--</h2>
+
+    </div>
+
+</div>
+<div class="match-box">
+
+    <div class="match-progress">
+
+        <div id="matchBar"></div>
+
+    </div>
+
+    <h2 id="matchPercent">100%</h2>
+
+</div>
+
+<div class="career-description">
+
+    <p id="careerDescription">
+
+        سيتم عرض وصف المسار هنا...
+
+    </p>
+
+</div>
+
+<div class="career-skills">
+
+    <h3>المهارات المقترحة</h3>
+
+    <ul id="careerSkills">
+
+    </ul>
+
+</div>
+<div class="career-info">
+
+    <div class="info-card">
+        <h3>⏳ مدة التعلم</h3>
+        <p id="learningTime">--</p>
+    </div>
+
+    <div class="info-card">
+        <h3>📈 الطلب في السوق</h3>
+        <p id="careerDemand">★★★★★</p>
+    </div>
+
+    <div class="info-card">
+        <h3>💰 متوسط الرواتب</h3>
+        <p id="careerSalary">--</p>
+    </div>
+
+</div>
+<div class="career-info">
+
+    <div class="info-card">
+        <h3>🎯 مستوى الصعوبة</h3>
+        <p id="careerDifficulty">--</p>
+    </div>
+
+
+    <div class="info-card">
+        <h3>🚀 مستوى البداية</h3>
+        <p id="careerLevel">--</p>
+    </div>
+
+</div>
+
+
+<div class="career-card">
+
+    <h3>💡 مشاريع مقترحة للتطبيق</h3>
+
+    <ul id="careerProjects">
+
+    </ul>
+
+</div>
+<div class="career-card">
+
+    <h3>🛣️ خارطة التعلم Roadmap</h3>
+
+    <div id="careerRoadmap" class="roadmap-result">
+
+    </div>
+
+</div>
+
+<a id="learnPathBtn" class="btn">
+    🚀 ابدأ تعلم هذا المسار
+</a><a href="index.html" class="btn">
+
+العودة للرئيسية
+
+</a>
+
+<button id="restartBtn" class="btn outline">
+
+إعادة الاختبار
+
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+<script>
+console.log("HTML Loaded");
+</script>
+
+<script src="js/career-data.js"></script>
+<script src="js/assessment.js"></script>
+</body>
+
+</html>
