@@ -1,11 +1,11 @@
-alert("assessment.js Loaded");
-
 /* ==========================================
-        MASAR AI V2 - Assessment
+        MASAR AI V4 STABLE
+        assessment.js
 ========================================== */
-// =========================
-// الأسئلة
-// =========================
+
+// ==========================================
+// Questions
+// ==========================================
 
 const questions = [
 
@@ -14,89 +14,88 @@ const questions = [
     answers: [
         { text: "💻 البرمجة وتطوير التطبيقات", type: "web" },
         { text: "🎨 التصميم والإبداع", type: "design" },
-        { text: "📊 تحليل البيانات", type: "ai" },
-        { text: "💼 إدارة المشاريع", type: "business" }
+        { text: "🤖 الذكاء الاصطناعي وتحليل البيانات", type: "ai" },
+        { text: "📈 إدارة الأعمال والمشروعات", type: "business" }
     ]
 },
 
 {
     question: "ما نوع العمل الذي تفضله؟",
     answers: [
-        { text: "💻 العمل على الكمبيوتر وبناء التطبيقات", type: "web" },
-        { text: "🎨 ابتكار أفكار وتصميمات جديدة", type: "design" },
-        { text: "📊 تحليل المعلومات والبيانات", type: "ai" },
-        { text: "💼 قيادة فريق وإدارة مشروع", type: "business" }
+        { text: "بناء مواقع وتطبيقات", type: "web" },
+        { text: "تصميم واجهات احترافية", type: "design" },
+        { text: "تحليل البيانات والخوارزميات", type: "ai" },
+        { text: "قيادة فريق", type: "business" }
     ]
 },
 
 {
-    question: "أي مادة تفضل؟",
+    question: "أي مادة تحب أكثر؟",
     answers: [
-        { text: "🔢 الرياضيات والمنطق", type: "ai" },
-        { text: "🎨 الرسم والفنون", type: "design" },
-        { text: "📈 الإحصاء وتحليل الأرقام", type: "ai" },
-        { text: "💼 إدارة الأعمال", type: "business" }
+        { text: "البرمجة", type: "web" },
+        { text: "الرسم والتصميم", type: "design" },
+        { text: "الرياضيات", type: "ai" },
+        { text: "إدارة الأعمال", type: "business" }
     ]
 },
 
 {
     question: "كيف تحب حل المشكلات؟",
     answers: [
-        { text: "💻 كتابة كود وبناء حلول تقنية", type: "web" },
-        { text: "💡 التفكير الإبداعي", type: "design" },
-        { text: "📊 تحليل البيانات واستخراج النتائج", type: "ai" },
-        { text: "📋 وضع خطة وتنظيم العمل", type: "business" }
+        { text: "بكتابة كود", type: "web" },
+        { text: "بأفكار إبداعية", type: "design" },
+        { text: "بالتحليل والمنطق", type: "ai" },
+        { text: "بالتخطيط والتنظيم", type: "business" }
     ]
 },
 
 {
-    question: "أي نوع من المشاريع يثير حماسك أكثر؟",
+    question: "أي مشروع يثير حماسك؟",
     answers: [
-        { text: "🌐 إنشاء موقع إلكتروني", type: "web" },
-        { text: "🤖 تطوير نظام ذكي", type: "ai" },
-        { text: "🎨 تصميم تطبيق احترافي", type: "design" },
-        { text: "💼 إدارة فريق عمل", type: "business" }
+        { text: "إنشاء موقع", type: "web" },
+        { text: "تصميم تطبيق", type: "design" },
+        { text: "روبوت ذكي", type: "ai" },
+        { text: "إنشاء شركة", type: "business" }
     ]
 },
 
 {
-    question: "عندما تتعلم شيئًا جديدًا، ماذا تفضل؟",
+    question: "ما المهارة التي تريد تعلمها؟",
     answers: [
-        { text: "💻 كتابة الأكواد", type: "web" },
-        { text: "📊 تحليل البيانات", type: "ai" },
-        { text: "🎨 تصميم واجهات جميلة", type: "design" },
-        { text: "📋 تنظيم المهام", type: "business" }
+        { text: "JavaScript", type: "web" },
+        { text: "Figma", type: "design" },
+        { text: "Python", type: "ai" },
+        { text: "Marketing", type: "business" }
     ]
 },
 
 {
-    question: "ما المهارة التي ترغب في تطويرها؟",
+    question: "ما بيئة العمل المناسبة لك؟",
     answers: [
-        { text: "⚛ برمجة التطبيقات", type: "web" },
-        { text: "🧠 الذكاء الاصطناعي", type: "ai" },
-        { text: "🖌 التصميم الإبداعي", type: "design" },
-        { text: "👥 القيادة والإدارة", type: "business" }
+        { text: "شركة برمجيات", type: "web" },
+        { text: "استوديو تصميم", type: "design" },
+        { text: "مختبر AI", type: "ai" },
+        { text: "شركة ناشئة", type: "business" }
     ]
 },
 
 {
-    question: "ما بيئة العمل التي تناسبك؟",
+    question: "ما هدفك المستقبلي؟",
     answers: [
-        { text: "💻 تطوير مواقع وتطبيقات", type: "web" },
-        { text: "🤖 مختبرات الذكاء الاصطناعي", type: "ai" },
-        { text: "🎨 استوديو تصميم", type: "design" },
-        { text: "🏢 إدارة شركة أو مشروع", type: "business" }
+        { text: "مطور Full Stack", type: "web" },
+        { text: "UI/UX Designer", type: "design" },
+        { text: "AI Engineer", type: "ai" },
+        { text: "Entrepreneur", type: "business" }
     ]
 }
 
 ];
-
-// =========================
-// المتغيرات
-// =========================
+// ==========================================
+// Variables
+// ==========================================
 
 let currentQuestion = 0;
-let selectedType = null;
+let selectedAnswer = null;
 
 let scores = {
     web: 0,
@@ -105,82 +104,92 @@ let scores = {
     business: 0
 };
 
-const questionTitle = document.getElementById("question");
-const answersBox = document.getElementById("answers");
+const question = document.getElementById("question");
+const answers = document.getElementById("answers");
+
 const nextBtn = document.getElementById("nextBtn");
 
 const progressBar = document.getElementById("progressBar");
 const progressValue = document.getElementById("progressValue");
 
 const resultBox = document.getElementById("resultBox");
+
+const careerIcon = document.getElementById("careerIcon");
 const careerResult = document.getElementById("careerResult");
 const careerDescription = document.getElementById("careerDescription");
-const careerSkills = document.getElementById("careerSkills");
-const careerDifficulty = document.getElementById("careerDifficulty");
 
+const careerSkills = document.getElementById("careerSkills");
+
+const careerDifficulty = document.getElementById("careerDifficulty");
 const careerLevel = document.getElementById("careerLevel");
 
 const careerProjects = document.getElementById("careerProjects");
 const careerRoadmap = document.getElementById("careerRoadmap");
+
+const learningTime = document.getElementById("learningTime");
+const careerDemand = document.getElementById("careerDemand");
+const careerSalary = document.getElementById("careerSalary");
+
 const matchBar = document.getElementById("matchBar");
 const matchPercent = document.getElementById("matchPercent");
 
 const learnPathBtn = document.getElementById("learnPathBtn");
 const restartBtn = document.getElementById("restartBtn");
 
-// =========================
-// تحميل السؤال
-// =========================
+// ==========================================
+// Load Question
+// ==========================================
 
 function loadQuestion() {
 
     const q = questions[currentQuestion];
 
-    questionTitle.textContent = q.question;
+    question.textContent = q.question;
 
-    answersBox.innerHTML = "";
+    answers.innerHTML = "";
 
-    selectedType = null;
+    selectedAnswer = null;
 
     q.answers.forEach(answer => {
 
-        const btn = document.createElement("button");
+        const button = document.createElement("button");
 
-        btn.className = "answer-btn";
+        button.className = "answer-btn";
 
-        btn.textContent = answer.text;
+        button.textContent = answer.text;
 
-        btn.onclick = () => {
+        button.onclick = () => {
 
-            document.querySelectorAll(".answer-btn").forEach(b => {
-                b.classList.remove("active");
+            document.querySelectorAll(".answer-btn").forEach(btn => {
+                btn.classList.remove("active");
             });
 
-            btn.classList.add("active");
+            button.classList.add("active");
 
-            selectedType = answer.type;
+            selectedAnswer = answer.type;
 
         };
 
-        answersBox.appendChild(btn);
+        answers.appendChild(button);
 
     });
 
-    const percent = Math.round((currentQuestion / questions.length) * 100);
+    const progress =
+        Math.round((currentQuestion / questions.length) * 100);
 
-    progressBar.style.width = percent + "%";
+    progressBar.style.width = progress + "%";
 
-    progressValue.textContent = percent + "%";
+    progressValue.textContent = progress + "%";
 
 }
 
 // ==========================================
-// زر التالي
+// Next Button
 // ==========================================
 
 nextBtn.onclick = () => {
 
-    if (!selectedType) {
+    if (!selectedAnswer) {
 
         alert("من فضلك اختر إجابة أولاً");
 
@@ -188,8 +197,7 @@ nextBtn.onclick = () => {
 
     }
 
-    // إضافة نقطة للمسار المختار
-    scores[selectedType]++;
+    scores[selectedAnswer]++;
 
     currentQuestion++;
 
@@ -206,7 +214,7 @@ nextBtn.onclick = () => {
 };
 
 // ==========================================
-// عرض النتيجة
+// Show Result
 // ==========================================
 
 function showResult() {
@@ -217,175 +225,81 @@ function showResult() {
     progressBar.style.width = "100%";
     progressValue.textContent = "100%";
 
-    let careerKey = "";
-    let percent = 0;
+    let careerKey = "web";
+    let highest = 0;
 
-    if (
-        scores.web >= scores.ai &&
-        scores.web >= scores.design &&
-        scores.web >= scores.business
-    ) {
+    for (const key in scores) {
 
-        careerKey = "web";
-percent = Math.round(
-(scores.web / questions.length) * 100
-);
-    }
+        if (scores[key] > highest) {
 
-    else if (
-        scores.ai >= scores.web &&
-        scores.ai >= scores.design &&
-        scores.ai >= scores.business
-    ) {
-
-        careerKey = "ai";
-        percent = scores.ai * 25;
-
-    }
-
-    else if (
-        scores.design >= scores.web &&
-        scores.design >= scores.ai &&
-        scores.design >= scores.business
-    ) {
-
-        careerKey = "design";
-        percent = scores.design * 25;
-
-    }
-
-    else {
-
-        careerKey = "business";
-        percent = scores.business * 25;
-
-    }
-
-    // بيانات المسار
-    const career = careerData[careerKey];
-document.getElementById("careerIcon").textContent = career.icon;
-const pages = {
-    web: "web.html",
-    ai: "AI.html",
-    design: "design.html",
-    business: "business.html"
-};
-const statProgress = document.getElementById("statProgress");
-
-if (statProgress) {
-    statProgress.textContent = percent + "%";
-}learnPathBtn.setAttribute(
-    "href",
-    `dashboard.html?career=${careerKey}`
-);
-console.log("الصفحة المطلوبة:", pages[careerKey]);
-
-console.log("فتح المسار:", pages[careerKey]);
-
-
-careerResult.textContent = `${career.icon} ${career.title}`;   
-    careerDescription.textContent = career.description;
-document.getElementById("learningTime").textContent =
-career.learningTime;
-
-document.getElementById("careerDemand").textContent =
-career.demand;
-
-document.getElementById("careerSalary").textContent =
-career.salary;
-    careerSkills.innerHTML = "";
-
-    career.skills.forEach(skill => {
-        careerSkills.innerHTML += `<li>✅ ${skill}</li>`;
-    });
-// =========================
-// معلومات المسار
-// =========================
-
-const learningTime = document.getElementById("learningTime");
-const careerDemand = document.getElementById("careerDemand");
-const careerSalary = document.getElementById("careerSalary");
-
-
-learningTime.textContent = career.learningTime;
-
-careerDemand.textContent = career.demand;
-
-careerSalary.textContent = career.salary;
-// =========================
-// بيانات إضافية للمسار
-// =========================
-
-careerDifficulty.textContent = career.difficulty;
-
-careerLevel.textContent = career.level;
-
-
-careerProjects.innerHTML = "";
-
-career.projects.forEach(project => {
-
-    careerProjects.innerHTML += `<li>🚀 ${project}</li>`;
-
-});
-// =========================
-// Roadmap المسار
-// =========================
-
-careerRoadmap.innerHTML = "";
-
-career.roadmap.forEach((step, index) => {
-
-    careerRoadmap.innerHTML += `
-    
-        <div class="road-item">
-
-            ${index + 1}️⃣ ${step}
-
-        </div>
-
-    `;
-
-});
-    // تحريك نسبة التوافق
-    let current = 0;
-
-    matchBar.style.width = "0%";
-
-    const animation = setInterval(() => {
-
-        if (current >= percent) {
-
-            clearInterval(animation);
-
-        } else {
-
-            current++;
-
-            matchPercent.textContent = current + "%";
-            matchBar.style.width = current + "%";
+            highest = scores[key];
+            careerKey = key;
 
         }
 
-    }, 20);
+    }
+
+    const career = careerData[careerKey];
+
+    const percent =
+        Math.round((highest / questions.length) * 100);
+
+    careerIcon.textContent = career.icon;
+    careerResult.textContent = career.title;
+    careerDescription.textContent = career.description;
+
+    learningTime.textContent = career.learningTime;
+    careerDemand.textContent = career.demand;
+    careerSalary.textContent = career.salary;
+
+    careerDifficulty.textContent = career.difficulty;
+    careerLevel.textContent = career.level;
+
+    careerSkills.innerHTML = "";
+
+    career.skills.forEach(skill => {
+
+        careerSkills.innerHTML += `<li>✅ ${skill}</li>`;
+
+    });
+
+    careerProjects.innerHTML = "";
+
+    career.projects.forEach(project => {
+
+        careerProjects.innerHTML += `<li>🚀 ${project}</li>`;
+
+    });
+
+    careerRoadmap.innerHTML = "";
+
+    career.roadmap.forEach((step, index) => {
+
+        careerRoadmap.innerHTML += `
+            <div class="road-item">
+                ${index + 1}️⃣ ${step}
+            </div>
+        `;
+
+    });
+
+    matchBar.style.width = percent + "%";
+    matchPercent.textContent = percent + "%";
+
+    // صفحة المسار
+    learnPathBtn.href = `career.html?career=${careerKey}`;
 
 }
-// ==========================================
-// بدء الاختبار
-// ==========================================
-
-loadQuestion();
-
 
 // ==========================================
-// إعادة الاختبار
+// Restart
 // ==========================================
 
 restartBtn.onclick = () => {
 
     currentQuestion = 0;
 
-    selectedType = null;
+    selectedAnswer = null;
 
     scores = {
         web: 0,
@@ -394,18 +308,19 @@ restartBtn.onclick = () => {
         business: 0
     };
 
-    document.querySelector(".question-box").style.display = "block";
-
     resultBox.style.display = "none";
 
+    document.querySelector(".question-box").style.display = "block";
+
     progressBar.style.width = "0%";
-
     progressValue.textContent = "0%";
-
-    matchBar.style.width = "0%";
-
-    matchPercent.textContent = "0%";
 
     loadQuestion();
 
 };
+
+// ==========================================
+// Start
+// ==========================================
+
+loadQuestion();

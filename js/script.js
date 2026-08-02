@@ -605,58 +605,28 @@ document.addEventListener("mousemove",(e)=>{
         BUTTON RIPPLE EFFECT
 ========================================== */
 
+document.querySelectorAll(".btn-primary, .btn").forEach(button => {
 
-document.querySelectorAll(".btn").forEach(button=>{
+    button.addEventListener("click", (e) => {
 
+        const ripple = document.createElement("span");
 
-    button.addEventListener("click",(e)=>{
+        ripple.className = "ripple";
 
+        const rect = button.getBoundingClientRect();
 
-        const ripple =
-        document.createElement("span");
-
-
-        ripple.className="ripple";
-
-
-        const rect =
-        button.getBoundingClientRect();
-
-
-
-        ripple.style.left =
-        e.clientX - rect.left + "px";
-
-
-        ripple.style.top =
-        e.clientY - rect.top + "px";
-
-
+        ripple.style.left = (e.clientX - rect.left) + "px";
+        ripple.style.top = (e.clientY - rect.top) + "px";
 
         button.appendChild(ripple);
 
-
-
-        setTimeout(()=>{
-
-
+        setTimeout(() => {
             ripple.remove();
-
-
-        },600);
-
-
+        }, 600);
 
     });
 
-
 });
-
-
-
-
-
-
 
 /* ==========================================
         ACTIVE NAV LINK

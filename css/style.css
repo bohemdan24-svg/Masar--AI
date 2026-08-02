@@ -24,19 +24,19 @@ html{
 
 body{
 
-    background:#050816;
-    color:#ffffff;
-    overflow-x:hidden;
+    background:
+    linear-gradient(
+        135deg,
+        #06283D,
+        #0A4D68
+    );
+
+    color:#fff;
 
 }
 
 
-a{
 
-    text-decoration:none;
-    color:inherit;
-
-}
 
 
 ul{
@@ -53,21 +53,18 @@ ul{
 :root{
 
     --primary:#00C8FF;
-
     --secondary:#4F8CFF;
 
-    --dark:#050816;
-
-    --card:#0c1226;
+    --dark:#06283D;
+    --bg:#0A4D68;
 
     --text:#ffffff;
 
-    --gray:#aab3c5;
+    --card:rgba(255,255,255,.08);
+
+    --gray:#D9F4FF;
 
 }
-
-
-
 /* =========================
           NAVBAR
 ========================= */
@@ -106,15 +103,17 @@ header{
     font-size:30px;
     font-weight:800;
 
-}
+    color:#ffffff;
 
+    text-decoration:none;
+
+}
 
 .logo span{
 
-    color:var(--primary);
+    color:#00C8FF;
 
 }
-
 
 
 .nav-links{
@@ -129,18 +128,21 @@ header{
 .nav-links a{
 
     font-size:16px;
+
+    color:#ffffff;
+
+    text-decoration:none;
+
     transition:.3s;
 
 }
 
 
-
 .nav-links a:hover{
 
-    color:var(--primary);
+    color:#00C8FF;
 
 }
-
 
 
 .menu-btn{

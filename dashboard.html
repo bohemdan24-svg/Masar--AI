@@ -7,193 +7,754 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+
 <title>
 Masar AI | Dashboard
 </title>
 
+
+<meta name="description"
+content="لوحة التعلم الذكية في Masar AI">
+
+
 <link rel="stylesheet" href="css/style.css">
-<link rel="stylesheet" href="css/career.css">
+
+<link rel="stylesheet" href="css/dashboard.css">
+
+
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap"
+rel="stylesheet">
+
 
 <link rel="stylesheet"
 href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 
+
 </head>
+
+
 
 <body>
 
-<header class="navbar">
 
-<div class="container">
 
-<nav>
+<!-- ==========================
+        NAVBAR
+========================== -->
 
-<a href="index.html" class="logo">
+
+<header>
+
+<nav class="navbar">
+
+
+<div class="logo">
 
 Masar <span>AI</span>
 
-</a>
+</div>
+
+
 
 <ul class="nav-links">
 
-<li><a href="index.html">الرئيسية</a></li>
 
-<li><a href="assessment.html">الاختبار</a></li>
+<li>
+
+<a href="index.html">
+
+الرئيسية
+
+</a>
+
+</li>
+
+
+
+<li>
+
+<a href="career.html">
+
+المسارات
+
+</a>
+
+</li>
+
+
+
+<li>
+
+<a href="assessment.html">
+
+الاختبار
+
+</a>
+
+</li>
+
 
 </ul>
 
-</nav>
 
-</div>
+
+</nav>
 
 </header>
 
-<section class="career-page">
+
+
+
+
+<!-- ==========================
+        HERO V5.5
+========================== -->
+
+<section class="career-hero dashboard-hero">
+
+    <div class="container">
+
+        <div class="hero-content">
+
+            <!-- LEFT -->
+
+            <div class="hero-text">
+
+                <span class="dashboard-badge">
+                    🚀 مرحبًا بك في Masar AI
+                </span>
+
+                <h1 id="dashboardCareer">
+                    💻 Full Stack Developer
+                </h1>
+
+                <p id="dashboardDescription">
+                    رحلتك التعليمية الذكية تبدأ هنا مع Masar AI
+                </p>
+
+                <div class="hero-buttons">
+
+                    <a href="#roadmap" class="btn">
+                        ابدأ التعلم 🚀
+                    </a>
+
+                    <a href="career.html" class="btn outline">
+                        جميع المسارات
+                    </a>
+
+                </div>
+
+            </div>
+
+            <!-- RIGHT -->
+
+            <div class="progress-box">
+
+                <div class="progress-circle">
+
+                    <span id="progressPercent">
+                        0%
+                    </span>
+
+                </div>
+
+                <h3>
+                    نسبة الإنجاز
+                </h3>
+
+                <!-- Progress Bar -->
+
+                <div class="progress-bar">
+
+                    <div
+                        id="progressFill"
+                        class="progress-fill"
+                        style="width:0%;">
+
+                    </div>
+
+                </div>
+
+                <!-- Live Stats -->
+
+                <div class="dashboard-live-stats">
+
+                    <div class="live-card">
+
+                        <h2 id="completedLessons">0</h2>
+
+                        <span>مكتمل</span>
+
+                    </div>
+
+                    <div class="live-card">
+
+                        <h2 id="remainingLessons">0</h2>
+
+                        <span>متبقي</span>
+
+                    </div>
+
+                    <div class="live-card">
+
+                        <h2 id="totalLessons">0</h2>
+
+                        <span>الإجمالي</span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+<!-- ==========================
+        STATS
+========================== -->
+
+
+<section class="dashboard-stats">
+
 
 <div class="container">
 
-<div class="career-header">
-<div class="dashboard-stats">
 
-    <div class="stat-card">
+<div class="stats-grid">
 
-        <h2 id="statSkills">0</h2>
+<div class="stat-card">
 
-        <p>🛠 المهارات</p>
+    <i class="fas fa-bolt"></i>
 
-    </div>
+    <h2 id="xpPoints">
+        0 XP
+    </h2>
 
-    <div class="stat-card">
+    <div class="xp-bar">
 
-        <h2 id="statRoadmap">0</h2>
-
-        <p>🛣️ خطوات التعلم</p>
+        <div id="xpFill" class="xp-fill"></div>
 
     </div>
 
-    <div class="stat-card">
+    <p>
 
-        <h2 id="statProgress">0%</h2>
+        خبرة التعلم
 
-        <p>📊 نسبة الإنجاز</p>
-
-    </div>
-
-    <div class="stat-card">
-
-        <h2 id="statTime">--</h2>
-
-        <p>⏳ مدة التعلم</p>
-
-    </div>
-
-</div>
-<h1 id="dashTitle">
-
-🚀 مرحباً بك
-
-</h1>
-
-<p id="dashDesc">
-
-جاري تحميل بيانات المسار...
-
-</p>
-
-</div>
-
-</div>
-
-<div class="career-card">
-
-    <h2>📊 معلومات المسار</h2>
-
-    <div class="career-info">
-
-        <div class="info-card">
-
-            <h3>⏳ مدة التعلم</h3>
-
-            <p id="dashTime">--</p>
-
-        </div>
-
-        <div class="info-card">
-
-            <h3>📈 الطلب في السوق</h3>
-
-            <p id="dashDemand">--</p>
-
-        </div>
-
-        <div class="info-card">
-
-            <h3>💰 متوسط الرواتب</h3>
-
-            <p id="dashSalary">--</p>
-
-        </div>
-
-    </div>
-
-</div>
-
-<div class="career-card">
-
-    <h2>🛠 المهارات</h2>
-
-    <ul id="dashSkills">
-
-    </ul>
-
-</div>
-
-<div class="career-card">
-
-    <h2>🛣️ Roadmap</h2>
-
-    <div id="dashRoadmap">
-
-    </div>
-
-    <br>
-
-    <h3>📊 نسبة التقدم</h3>
-
-    <div class="progress">
-
-        <div id="learningProgressBar"></div>
-
-    </div>
-
-    <p
-    id="learningProgressText"
-    style="margin-top:15px;font-size:20px;font-weight:bold;color:#2563eb;">
-        0%
     </p>
 
 </div>
-<div class="career-buttons">
 
-    <a href="assessment.html" class="btn">
+<div class="stat-card">
 
-        🔄 إعادة الاختبار
 
-    </a>
+<i class="fas fa-book"></i>
 
-    <a href="index.html" class="btn outline">
 
-        🏠 العودة للرئيسية
+<h2 id="coursesCount">
 
-    </a>
+0
+
+</h2>
+
+
+<p>
+
+الكورسات
+
+</p>
+
 
 </div>
 
+
+
+
+
+<div class="stat-card">
+
+
+<i class="fas fa-code"></i>
+
+
+<h2 id="projectsCount">
+
+0
+
+</h2>
+
+
+<p>
+
+المشاريع
+
+</p>
+
+
 </div>
+
+
+
+
+
+<div class="stat-card">
+
+
+<i class="fas fa-clock"></i>
+
+
+<h2 id="learningHours">
+
+0
+
+</h2>
+
+
+<p>
+
+مدة التعلم
+
+</p>
+
+
+</div>
+
+
+
+
+<div class="stat-card">
+
+
+<i class="fas fa-trophy"></i>
+
+
+<h2 id="achievementCount">
+
+0
+
+</h2>
+
+
+<p>
+
+الإنجازات
+
+</p>
+
+
+</div>
+
+
+
+
+</div>
+
+
+</div>
+
+
+
+</section>
+<!-- ==========================
+        ROADMAP
+========================== -->
+
+<section id="roadmap" class="dashboard-section">
+
+
+<div class="container">
+
+
+
+<h2>
+
+🛣️ خارطة التعلم
+
+</h2>
+
+
+
+
+<div id="roadmapContainer"
+class="roadmap-grid">
+
+
+
+</div>
+
+
+
+</div>
+
 
 </section>
 
+
+
+
+
+<!-- ==========================
+        COURSES
+========================== -->
+
+
+<section class="dashboard-section">
+
+
+<div class="container">
+
+
+
+<h2>
+
+🎓 الكورسات المقترحة
+
+</h2>
+
+
+
+
+<div id="coursesContainer"
+class="courses-grid">
+
+
+
+</div>
+
+
+
+</div>
+
+
+</section>
+
+
+
+
+
+
+<!-- ==========================
+        PROJECTS
+========================== -->
+
+
+<section class="dashboard-section">
+
+
+<div class="container">
+
+
+
+<h2>
+
+🚀 مشاريع للتطبيق
+
+</h2>
+
+
+
+
+<div id="projectsContainer"
+class="projects-grid">
+
+
+
+</div>
+
+
+
+</div>
+
+
+</section>
+
+<!-- ==========================
+        ACHIEVEMENTS
+========================== -->
+
+
+<section class="dashboard-section">
+
+
+<div class="container">
+
+
+
+<h2>
+
+🏆 الإنجازات
+
+</h2>
+
+
+
+
+<div class="achievements-grid">
+
+
+
+<div class="achievement-card">
+
+
+<i class="fas fa-medal"></i>
+
+
+<h3>
+
+أول خطوة
+
+</h3>
+
+
+<p>
+
+إكمال أول مرحلة من المسار
+
+</p>
+
+
+</div>
+
+
+
+
+
+<div class="achievement-card">
+
+
+<i class="fas fa-laptop-code"></i>
+
+
+<h3>
+
+أول مشروع
+
+</h3>
+
+
+<p>
+
+تطبيق المهارات بشكل عملي
+
+</p>
+
+
+</div>
+
+
+
+
+
+<div class="achievement-card">
+
+
+<i class="fas fa-award"></i>
+
+
+<h3>
+
+إكمال المسار
+
+</h3>
+
+
+<p>
+
+الحصول على شهادة Masar AI
+
+</p>
+
+
+</div>
+
+
+
+
+</div>
+
+
+
+</div>
+
+
+</section>
+
+
+
+
+
+<!-- ==========================
+        CERTIFICATE
+========================== -->
+
+
+<section class="certificate-section">
+
+
+<div class="container">
+
+
+
+<div class="certificate-box">
+
+
+
+<i class="fas fa-certificate"></i>
+
+
+
+<h2>
+
+شهادة Masar AI
+
+</h2>
+
+
+
+
+<p>
+
+عند إكمال المسار بنسبة 100%
+يمكنك إصدار شهادة الإنجاز الخاصة بك.
+
+</p>
+
+
+
+
+<button id="certificateBtn"
+class="btn">
+
+📜 إصدار الشهادة
+
+</button>
+
+
+
+
+</div>
+
+
+
+</div>
+
+
+</section>
+
+
+
+
+
+
+<!-- ==========================
+        ACTION BUTTONS
+========================== -->
+
+
+<section class="career-buttons">
+
+
+<div class="container">
+
+
+<a href="career.html"
+class="btn">
+
+📚 العودة للمسارات
+
+</a>
+
+
+
+
+<a href="assessment.html"
+class="btn outline">
+
+🔄 إعادة الاختبار
+
+</a>
+
+
+
+<a href="index.html"
+class="btn outline">
+
+🏠 الرئيسية
+
+</a>
+
+
+
+</div>
+
+
+</section>
+
+
+
+
+
+
+
+<!-- ==========================
+        FOOTER
+========================== -->
+
+
+<footer>
+
+
+<div class="footer-content">
+
+
+<h2>
+
+Masar <span>AI</span>
+
+</h2>
+
+
+
+<p>
+
+Smart Career Learning Platform
+
+</p>
+
+
+
+</div>
+
+
+
+<p class="copyright">
+
+© 2026 Masar AI - All Rights Reserved
+
+</p>
+
+
+
+</footer>
+
+
+
+
+
+<!-- ==========================
+        SCRIPTS
+========================== -->
+
+
 <script src="js/career-data.js"></script>
+
 <script src="js/dashboard.js"></script>
+
+<script src="js/script.js"></script>
+
+
 
 </body>
 

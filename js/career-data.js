@@ -1,95 +1,122 @@
 // ==========================================
-// MASAR AI V3 - Career Database
+// MASAR AI V4 - Career Database
 // ==========================================
 
 const careerData = {
 
-web: {
+    // ======================================
+    // Full Stack Web Development
+    // ======================================
 
-    title: "Full Stack Web Developer",
+    web: {
 
-    icon: "💻",
+        title: "Full Stack Web Developer",
 
-    description: "أنت تمتلك تفكيرًا منطقيًا وتميل إلى بناء المواقع والتطبيقات الحديثة والعمل على الواجهة الأمامية والخلفية.",
+        icon: "💻",
 
+        description: "أنت تمتلك تفكيرًا منطقيًا وتميل إلى بناء المواقع والتطبيقات الحديثة والعمل على الواجهة الأمامية والخلفية.",
 
-    learningTime: "6 - 9 أشهر",
+        learningTime: "6 - 9 أشهر",
 
+        demand: "★★★★★",
 
-    demand: "★★★★★",
+        salary: "8,000 - 30,000+ جنيه / شهر",
 
+        skills: [
+            "HTML",
+            "CSS",
+            "JavaScript",
+            "React",
+            "Node.js",
+            "Git & GitHub"
+        ],
 
-    salary: "8,000 - 30,000+ جنيه / شهر",
+        roadmap: [
+            "HTML",
+            "CSS",
+            "JavaScript",
+            "Bootstrap",
+            "React",
+            "Node.js",
+            "Express",
+            "MongoDB"
+        ],
 
+courses: [
 
-    skills: [
+    {
+        title: "Elzero Web School",
+        provider: "YouTube",
+        duration: "200+ ساعة",
+        level: "مبتدئ",
+        price: "مجاني",
+        language: "العربية",
+        image: "🎥",
+        link: "https://www.youtube.com/@ElzeroWebSchool"
+    },
 
-        "HTML",
-        "CSS",
-        "JavaScript",
-        "React",
-        "Node.js",
-        "Git & GitHub"
+    {
+        title: "freeCodeCamp",
+        provider: "freeCodeCamp",
+        duration: "300+ ساعة",
+        level: "مبتدئ - متوسط",
+        price: "مجاني",
+        language: "الإنجليزية",
+        image: "💻",
+        link: "https://www.freecodecamp.org/learn"
+    },
 
-    ],
+    {
+        title: "CS50 Web",
+        provider: "Harvard",
+        duration: "12 أسبوع",
+        level: "متوسط",
+        price: "مجاني",
+        language: "الإنجليزية",
+        image: "🎓",
+        link: "https://cs50.harvard.edu/web/"
+    }
 
+],
+        difficulty: "متوسط",
 
-    roadmap: [
+        projects: [
+            "Landing Page احترافية",
+            "Portfolio شخصي",
+            "Web Application كاملة"
+        ],
 
-        "HTML",
-        "CSS",
-        "JavaScript",
-        "Bootstrap",
-        "React",
-        "Node.js",
-        "Express",
-        "MongoDB"
+        level: "مناسب للمبتدئين",
 
-    ],
+        tools: [
+            "VS Code",
+            "Git",
+            "GitHub",
+            "Chrome DevTools",
+            "Postman"
+        ],
 
+        jobs: [
+            "Frontend Developer",
+            "Backend Developer",
+            "Full Stack Developer",
+            "Software Engineer"
+        ],
 
-    courses: [
+        tip: "ابدأ بإتقان HTML و CSS ثم انتقل إلى JavaScript ولا تتعجل تعلم Frameworks."
 
-        "Elzero Web School",
-        "freeCodeCamp",
-        "CS50 Web"
+    },
 
-    ],
+    // ======================================
+    // AI & Machine Learning
+    // ======================================
 
+    ai: {
 
-    difficulty: "متوسط",
+        title: "AI & Machine Learning",
 
-
-    projects: [
-
-        "Landing Page احترافية",
-        "Portfolio شخصي",
-        "Web Application كاملة"
-
-    ],
-
-
-    level: "مناسب للمبتدئين"
-
-
-},
-
-
-ai: {
-
-    title: "AI & Machine Learning",
-
-    icon: "🤖",
-
-    description: "أنت تحب التحليل والذكاء الاصطناعي، وتستمتع بحل المشكلات باستخدام البيانات والخوارزميات.",
-
-
-    learningTime: "8 - 12 شهر",
-
-    demand: "★★★★★",
-
-    salary: "12,000 - 50,000+ جنيه / شهر",        title: "AI & Machine Learning",
         icon: "🤖",
+
         description: "أنت تحب التحليل والذكاء الاصطناعي، وتستمتع بحل المشكلات باستخدام البيانات والخوارزميات.",
 
         learningTime: "8 - 12 شهر",
@@ -108,36 +135,79 @@ ai: {
         ],
 
         roadmap: [
-            "Python",
-            "Math",
+            "Python Basics",
+            "Math Fundamentals",
             "NumPy",
             "Pandas",
+            "Data Visualization",
             "Machine Learning",
             "Deep Learning",
             "TensorFlow",
-            "Projects"
+            "Build AI Projects"
         ],
 
-courses: [
-    "CS50 AI",
-    "Google AI",
-    "Coursera ML"
-],
+        courses: [
 
-difficulty: "متقدم",
+            {
+                title: "CS50 AI",
+                provider: "Harvard",
+                link: "https://cs50.harvard.edu/ai/"
+            },
 
-projects: [
-    "Chatbot ذكي",
-    "نظام تحليل بيانات",
-    "نموذج Machine Learning"
-],
+            {
+                title: "Google AI",
+                provider: "Google",
+                link: "https://ai.google/"
+            },
 
-level: "يحتاج أساسيات برمجة ورياضيات"    },
+            {
+                title: "Machine Learning",
+                provider: "Coursera",
+                link: "https://www.coursera.org/learn/machine-learning"
+            }
+
+        ],
+
+        difficulty: "متقدم",
+
+        projects: [
+            "Chatbot ذكي",
+            "نظام تحليل بيانات",
+            "نموذج Machine Learning"
+        ],
+
+        level: "يحتاج أساسيات برمجة ورياضيات",
+
+        tools: [
+            "Python",
+            "Jupyter Notebook",
+            "Google Colab",
+            "TensorFlow",
+            "VS Code"
+        ],
+
+        jobs: [
+            "AI Engineer",
+            "Machine Learning Engineer",
+            "Data Scientist",
+            "Computer Vision Engineer"
+        ],
+
+        tip: "لا تبدأ بتعلم الذكاء الاصطناعي قبل إتقان Python والأساسيات الرياضية."
+
+    },
+
+        // ======================================
+    // UI / UX Design
+    // ======================================
 
     design: {
+
         title: "UI / UX Designer",
+
         icon: "🎨",
-        description: "أنت شخص مبدع وتهتم بالتفاصيل وتجربة المستخدم والتصميم العصري.",
+
+        description: "أنت شخص مبدع وتهتم بالتفاصيل وتجربة المستخدم وتصميم واجهات احترافية وسهلة الاستخدام.",
 
         learningTime: "4 - 6 أشهر",
 
@@ -148,39 +218,85 @@ level: "يحتاج أساسيات برمجة ورياضيات"    },
         skills: [
             "Figma",
             "Adobe XD",
-            "Wireframe",
-            "Prototype",
-            "Design System"
+            "Wireframing",
+            "Prototyping",
+            "Design System",
+            "User Research"
         ],
 
         roadmap: [
             "UI Basics",
-            "UX Research",
+            "UX Principles",
+            "Color Theory",
+            "Typography",
             "Figma",
-            "Prototype",
+            "Wireframing",
+            "Prototyping",
             "Design System",
             "Portfolio"
         ],
 
-courses: [
-    "Google UX",
-    "Coursera UX",
-    "Figma Academy"
-],
+        courses: [
 
-difficulty: "سهل - متوسط",
+            {
+                title: "Google UX Design",
+                provider: "Coursera",
+                link: "https://www.coursera.org/professional-certificates/google-ux-design"
+            },
 
-projects: [
-    "تصميم تطبيق Mobile",
-    "تصميم موقع كامل",
-    "UX Case Study"
-],
+            {
+                title: "Figma Essentials",
+                provider: "Figma",
+                link: "https://help.figma.com/"
+            },
 
-level: "مناسب للمبتدئين ومحبي الإبداع"    },
+            {
+                title: "Adobe XD Course",
+                provider: "YouTube",
+                link: "https://www.youtube.com/results?search_query=adobe+xd+course"
+            }
+
+        ],
+
+        difficulty: "سهل - متوسط",
+
+        projects: [
+            "تصميم تطبيق موبايل",
+            "تصميم موقع شركة",
+            "UX Case Study",
+            "Dashboard UI"
+        ],
+
+        level: "مناسب للمبتدئين ومحبي الإبداع",
+
+        tools: [
+            "Figma",
+            "Adobe XD",
+            "Photoshop",
+            "Illustrator"
+        ],
+
+        jobs: [
+            "UI Designer",
+            "UX Designer",
+            "Product Designer",
+            "Interaction Designer"
+        ],
+
+        tip: "ابنِ Portfolio قوي لأن الشركات تهتم بالأعمال أكثر من الشهادات."
+
+    },
+
+        // ======================================
+    // Business & Entrepreneurship
+    // ======================================
 
     business: {
+
         title: "Business & Entrepreneurship",
+
         icon: "📈",
+
         description: "أنت تمتلك روح القيادة والتخطيط وإدارة المشروعات واتخاذ القرارات.",
 
         learningTime: "3 - 6 أشهر",
@@ -202,25 +318,60 @@ level: "مناسب للمبتدئين ومحبي الإبداع"    },
             "Marketing",
             "Sales",
             "Finance",
+            "Business Strategy",
             "Startup",
             "Scaling"
         ],
 
-courses: [
-    "Google Digital Garage",
-    "Y Combinator",
-    "HubSpot Academy"
-],
+        courses: [
 
-difficulty: "متوسط",
+            {
+                title: "Google Digital Garage",
+                provider: "Google",
+                link: "https://grow.google/"
+            },
 
-projects: [
-    "إنشاء فكرة مشروع Startup",
-    "خطة عمل Business Plan",
-    "تحليل مشروع حقيقي"
-],
+            {
+                title: "Y Combinator Startup School",
+                provider: "Y Combinator",
+                link: "https://www.startupschool.org/"
+            },
 
-level: "مناسب لأصحاب مهارات القيادة والتخطيط"    }
+            {
+                title: "HubSpot Academy",
+                provider: "HubSpot",
+                link: "https://academy.hubspot.com/"
+            }
+
+        ],
+
+        difficulty: "متوسط",
+
+        projects: [
+            "إنشاء Startup",
+            "Business Plan",
+            "تحليل مشروع حقيقي",
+            "Marketing Campaign"
+        ],
+
+        level: "مناسب لأصحاب مهارات القيادة والتخطيط",
+
+        tools: [
+            "Excel",
+            "Notion",
+            "Canva",
+            "Google Workspace"
+        ],
+
+        jobs: [
+            "Business Analyst",
+            "Project Manager",
+            "Entrepreneur",
+            "Marketing Specialist"
+        ],
+
+        tip: "ابدأ بفهم السوق واحتياجات العملاء قبل التفكير في إنشاء أي مشروع."
+
+    }
 
 };
-
