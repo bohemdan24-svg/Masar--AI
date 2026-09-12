@@ -1,0 +1,1574 @@
+/* ==========================================
+   Masar AI
+   Main App Design
+   ========================================== */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f5f7fb;
+  color: #1f2937;
+}
+
+.app {
+  width: 100%;
+  min-height: 100vh;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 50px 20px;
+}
+
+.app-header {
+  max-width: 1000px;
+  margin: 0 auto 35px;
+  text-align: center;
+}
+
+.app-header h1 {
+  margin: 0 0 10px;
+  font-size: 42px;
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+
+.app-header p {
+  margin: 0;
+  font-size: 17px;
+  color: #6b7280;
+}
+/* ==========================================
+   TASKS SECTION
+   ========================================== */
+
+.tasks-section {
+  max-width: 1000px;
+  margin: 0 auto;
+  background: #ffffff;
+  padding: 35px;
+  border-radius: 22px;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.08);
+  border: 1px solid #eef0f4;
+}
+.tasks-section h2 {
+  margin-top: 0;
+  margin-bottom: 25px;
+  font-size: 28px;
+}
+
+/* ==========================================
+   FORM
+   ========================================== */
+
+.tasks-section form {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 30px;
+}
+
+.tasks-section input {
+  flex: 1;
+  padding: 13px 15px;
+  border: 1px solid #d1d5db;
+  border-radius: 10px;
+  font-size: 15px;
+  outline: none;
+}
+
+.tasks-section input:focus {
+  border-color: #6366f1;
+}
+
+/* ==========================================
+   BUTTONS
+   ========================================== */
+
+.tasks-section button {
+  border: none;
+  border-radius: 10px;
+  padding: 12px 16px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  background: #6366f1;
+  color: #ffffff;
+}
+
+.tasks-section button:hover {
+  opacity: 0.9;
+}
+
+.tasks-section button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ==========================================
+   TASK LIST
+   ========================================== */
+
+.tasks-section ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.tasks-section li {
+  padding: 20px;
+  margin-bottom: 15px;
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+  background: #fafafa;
+}
+
+.tasks-section li strong {
+  display: block;
+  font-size: 18px;
+  margin-bottom: 8px;
+}
+
+.tasks-section li p {
+  margin: 0 0 12px;
+  color: #6b7280;
+}
+
+.tasks-section li span {
+  display: block;
+  margin-bottom: 15px;
+}
+
+/* ==========================================
+   MOBILE
+   ========================================== */
+
+@media (max-width: 700px) {
+  .careers-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .career-card {
+    padding: 24px 20px;
+  }
+  .app {
+    padding: 25px 15px;
+  }
+
+  .app-header h1 {
+    font-size: 32px;
+  }
+
+  .tasks-section {
+    padding: 20px;
+  }
+
+  .tasks-section form {
+    flex-direction: column;
+  }
+
+  .tasks-section button {
+    width: 100%;
+  }
+
+}
+
+.task-card {
+  padding: 24px;
+  margin-bottom: 0;
+  border: 1px solid #e5e7eb;
+  border-radius: 16px;
+  background: #ffffff;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.05);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.task-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+}
+.task-title {
+  margin: 0 0 10px;
+  font-size: 21px;
+  font-weight: 800;
+  color: #111827;
+  line-height: 1.4;
+}
+.task-description {
+  margin: 0 0 16px;
+  font-size: 15px;
+  line-height: 1.8;
+  color: #6b7280;
+}
+.task-status {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.task-status.completed {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.task-status.pending {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.task-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 18px;
+  flex-wrap: wrap;
+}
+
+.task-actions button {
+  padding: 9px 14px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.complete-btn {
+  background: #16a34a;
+  color: #ffffff;
+}
+
+.edit-btn {
+  background: #2563eb;
+  color: #ffffff;
+}
+
+.delete-btn {
+  background: #dc2626;
+  color: #ffffff;
+}
+
+.task-actions button {
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.task-actions button:hover {
+  transform: translateY(-2px);
+  opacity: 0.9;
+}
+
+.task-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 20px 0 30px;
+  padding: 20px;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  background: #ffffff;
+}
+
+.task-form input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px 14px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  font-size: 15px;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.task-form input:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.submit-btn {
+  width: 100%;
+  padding: 12px 16px;
+  border: none;
+  border-radius: 8px;
+  background: #111827;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.submit-btn:hover {
+  transform: translateY(-2px);
+  opacity: 0.9;
+}
+
+.submit-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.message {
+  margin: 15px 0;
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: #dcfce7;
+  color: #166534;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.tasks-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.section-title {
+  margin: 0 0 24px;
+  font-size: 30px;
+  font-weight: 800;
+  color: #111827;
+  border-right: 4px solid #6366f1;
+  padding-right: 12px;
+}
+
+/* ==========================================
+   ROADMAP
+   ========================================== */
+
+.roadmap-step {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 20px;
+  margin-bottom: 12px;
+  border-radius: 16px;
+  border: 1px solid #e5e7eb;
+  background: #ffffff;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.roadmap-step:hover {
+  transform: translateY(-2px);
+}
+
+.roadmap-number {
+  width: 42px;
+  height: 42px;
+  min-width: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font-weight: 800;
+}
+
+.roadmap-content {
+  flex: 1;
+}
+
+.roadmap-content span {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 13px;
+  color: #6b7280;
+}
+
+.roadmap-content h3 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.roadmap-status {
+  font-size: 22px;
+}
+
+
+/* ==========================================
+   ROADMAP - COMPLETED
+   ========================================== */
+
+.roadmap-step.completed {
+  background: linear-gradient(
+    135deg,
+    #f0fdf4,
+    #dcfce7
+  );
+
+  border: 1px solid #86efac;
+
+  box-shadow:
+    0 8px 20px rgba(22, 163, 74, 0.10);
+
+  position: relative;
+  overflow: hidden;
+}
+
+.roadmap-step.completed::before {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 5px;
+  height: 100%;
+  background: #16a34a;
+}
+
+.roadmap-step.completed .roadmap-number {
+  background: #16a34a;
+  color: #ffffff;
+
+  box-shadow:
+    0 0 0 5px rgba(22, 163, 74, 0.12);
+}
+
+.roadmap-step.completed .roadmap-content h3 {
+  color: #166534;
+}
+
+.roadmap-step.completed .roadmap-status {
+  transform: scale(1.1);
+}
+
+/* ==========================================
+   ROADMAP - UNLOCKED
+   ========================================== */
+
+.roadmap-step.unlocked {
+  background: linear-gradient(
+    135deg,
+    #eff6ff,
+    #dbeafe
+  );
+
+  border: 1px solid #93c5fd;
+
+  box-shadow:
+    0 6px 16px rgba(37, 99, 235, 0.08);
+
+  position: relative;
+  overflow: hidden;
+}
+
+.roadmap-step.unlocked::before {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 5px;
+  height: 100%;
+  background: #2563eb;
+}
+
+.roadmap-step.unlocked .roadmap-number {
+  background: #2563eb;
+  color: #ffffff;
+
+  box-shadow:
+    0 0 0 5px rgba(37, 99, 235, 0.10);
+}
+
+.roadmap-step.unlocked .roadmap-content h3 {
+  color: #1d4ed8;
+}
+
+.roadmap-step.unlocked:hover {
+  transform: translateY(-3px);
+
+  box-shadow:
+    0 12px 25px rgba(37, 99, 235, 0.14);
+}
+.roadmap-step.unlocked .roadmap-number {
+  background: #2563eb;
+  color: #ffffff;
+}
+
+.roadmap-step.unlocked .roadmap-content h3 {
+  color: #1d4ed8;
+}
+
+
+/* ==========================================
+   ROADMAP - LOCKED
+   ========================================== */
+
+.roadmap-step.locked {
+  background: linear-gradient(
+    135deg,
+    #f9fafb,
+    #f3f4f6
+  );
+
+  border: 1px solid #e5e7eb;
+
+  cursor: not-allowed;
+  opacity: 0.65;
+
+  position: relative;
+  overflow: hidden;
+}
+
+.roadmap-step.locked::before {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 5px;
+  height: 100%;
+  background: #9ca3af;
+}
+
+.roadmap-step.locked .roadmap-number {
+  background: #d1d5db;
+  color: #6b7280;
+}
+
+.roadmap-step.locked .roadmap-content h3 {
+  color: #6b7280;
+}
+
+.roadmap-step.locked .roadmap-status {
+  opacity: 0.8;
+}
+
+/* ==========================================
+   ROADMAP - TIMELINE
+   ========================================== */
+
+.roadmap-container {
+  position: relative;
+}
+
+/* الخط الرئيسي بين المراحل */
+.roadmap-container::before {
+  content: "";
+  position: absolute;
+
+  top: 20px;
+  bottom: 20px;
+  right: 28px;
+
+  width: 3px;
+
+  background: linear-gradient(
+    to bottom,
+    #2563eb,
+    #16a34a
+  );
+
+  border-radius: 10px;
+}
+
+/* نخلي كل مرحلة فوق الخط */
+.roadmap-step {
+  position: relative;
+  z-index: 1;
+}
+
+/* ==========================================
+   ROADMAP - TIMELINE NODES
+   ========================================== */
+
+.roadmap-step .roadmap-number {
+  position: relative;
+  z-index: 3;
+
+  border: 4px solid #ffffff;
+
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+/* المرحلة المكتملة */
+.roadmap-step.completed .roadmap-number {
+  box-shadow:
+    0 0 0 4px rgba(22, 163, 74, 0.18);
+}
+
+/* المرحلة المتاحة */
+.roadmap-step.unlocked .roadmap-number {
+  box-shadow:
+    0 0 0 4px rgba(37, 99, 235, 0.15);
+}
+
+/* المرحلة المقفولة */
+.roadmap-step.locked .roadmap-number {
+  box-shadow:
+    0 0 0 4px rgba(156, 163, 175, 0.12);
+}
+
+/* حركة بسيطة عند المرور */
+.roadmap-step.unlocked:hover .roadmap-number {
+  transform: scale(1.08);
+}
+
+/* ==========================================
+   ROADMAP - PROFESSIONAL CARDS
+   ========================================== */
+
+.roadmap-step {
+  margin-bottom: 18px;
+
+  border-radius: 18px;
+
+  padding: 18px 20px;
+
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
+}
+
+/* المكتملة */
+.roadmap-step.completed:hover {
+  transform: translateX(-4px);
+
+  box-shadow:
+    0 14px 30px rgba(22, 163, 74, 0.14);
+}
+
+/* المتاحة */
+.roadmap-step.unlocked:hover {
+  transform: translateX(-4px);
+
+  box-shadow:
+    0 14px 30px rgba(37, 99, 235, 0.14);
+}
+
+/* المقفولة */
+.roadmap-step.locked:hover {
+  transform: none;
+
+  box-shadow: none;
+}
+
+/* ==========================================
+   ROADMAP - ACTIVE STEP
+   ========================================== */
+
+.roadmap-step.active {
+  border: 2px solid #7c3aed;
+
+  background: linear-gradient(
+    135deg,
+    #faf5ff,
+    #f3e8ff
+  );
+
+  box-shadow:
+    0 12px 30px rgba(124, 58, 237, 0.18);
+
+  transform: translateX(-4px);
+}
+
+/* عنوان المرحلة الحالية */
+.roadmap-step.active .roadmap-content h3 {
+  color: #6d28d9;
+}
+
+/* رقم المرحلة الحالية */
+.roadmap-step.active .roadmap-number {
+  background: #7c3aed;
+  color: #ffffff;
+
+  box-shadow:
+    0 0 0 5px rgba(124, 58, 237, 0.15);
+}
+
+/* مؤشر جانبي */
+.roadmap-step.active::after {
+  content: "أنت هنا 🎯";
+
+  position: absolute;
+
+  left: 18px;
+  top: 50%;
+
+  transform: translateY(-50%);
+
+  padding: 5px 10px;
+
+  border-radius: 20px;
+
+  background: #7c3aed;
+  color: #ffffff;
+
+  font-size: 12px;
+  font-weight: 700;
+}
+/* ==========================================
+   ROADMAP - PROGRESS BAR
+   ========================================== */
+
+.roadmap-progress {
+  margin-bottom: 28px;
+  padding: 18px 20px;
+
+  background: #ffffff;
+
+  border: 1px solid #e5e7eb;
+  border-radius: 18px;
+
+  box-shadow:
+    0 8px 20px rgba(0, 0, 0, 0.06);
+}
+
+.roadmap-progress-info {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  margin-bottom: 12px;
+
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.roadmap-progress-info strong {
+  color: #16a34a;
+  font-size: 18px;
+}
+
+.roadmap-progress-bar {
+  width: 100%;
+  height: 10px;
+
+  background: #e5e7eb;
+
+  border-radius: 20px;
+
+  overflow: hidden;
+}
+
+.roadmap-progress-fill {
+  height: 100%;
+
+  background: linear-gradient(
+    90deg,
+    #2563eb,
+    #16a34a
+  );
+
+  border-radius: 20px;
+
+  transition: width 0.5s ease;
+}
+
+/* ==========================================
+   LESSON - CODE BLOCK
+   ========================================== */
+
+.lesson-code {
+  margin-top: 20px;
+  padding: 20px;
+
+  background: #111827;
+
+  border-radius: 16px;
+
+  direction: ltr;
+  text-align: left;
+
+  overflow-x: auto;
+
+  box-shadow:
+    0 10px 25px rgba(0, 0, 0, 0.12);
+}
+
+.lesson-code strong {
+  display: block;
+
+  margin-bottom: 14px;
+
+  color: #ffffff;
+
+  font-size: 14px;
+
+  direction: rtl;
+  text-align: right;
+}
+
+.lesson-code pre {
+  margin: 0;
+
+  color: #e5e7eb;
+
+  font-family:
+    "Courier New",
+    monospace;
+
+  font-size: 14px;
+
+  line-height: 1.8;
+
+  white-space: pre;
+}
+
+/* ==========================================
+   LESSON - PROFESSIONAL CARD
+   ========================================== */
+
+.lesson-card {
+  background: #ffffff;
+
+  border: 1px solid #e5e7eb;
+  border-radius: 22px;
+
+  padding: 28px;
+
+  box-shadow:
+    0 10px 30px rgba(0, 0, 0, 0.07);
+
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.lesson-card:hover {
+  transform: translateY(-3px);
+
+  box-shadow:
+    0 16px 35px rgba(0, 0, 0, 0.10);
+}
+
+.lesson-card h3 {
+  margin-top: 22px;
+  margin-bottom: 10px;
+
+  color: #1f2937;
+
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.lesson-card p {
+  color: #4b5563;
+
+  line-height: 1.9;
+
+  font-size: 15px;
+}
+
+.lesson-card ul {
+  margin: 12px 0 20px;
+
+  padding-right: 22px;
+}
+
+.lesson-card li {
+  margin-bottom: 10px;
+
+  color: #374151;
+
+  line-height: 1.7;
+}
+
+/* ==========================================
+   CAREER PATHS
+   ========================================== */
+
+.careers-section {
+  margin-bottom: 35px;
+}
+
+.careers-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.career-card {
+  position: relative;
+  padding: 28px;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 22px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.06);
+  text-align: center;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.career-card:hover {
+  transform: translateY(-6px);
+  border-color: #93c5fd;
+  box-shadow: 0 18px 35px rgba(37, 99, 235, 0.12);
+}
+
+.career-icon {
+  width: 70px;
+  height: 70px;
+  margin: 0 auto 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 20px;
+  background: linear-gradient(135deg, #eff6ff, #dbeafe);
+  font-size: 34px;
+}
+
+.career-card h3 {
+  margin: 0 0 12px;
+  font-size: 20px;
+  font-weight: 800;
+  color: #111827;
+}
+
+.career-card p {
+  min-height: 52px;
+  margin: 0 0 18px;
+  color: #6b7280;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.career-duration {
+  display: block;
+  margin-bottom: 20px;
+  color: #4b5563;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.career-btn {
+  width: 100%;
+  padding: 12px 18px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #2563eb, #4f46e5);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.career-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(37, 99, 235, 0.25);
+}
+
+.career-btn:active {
+  transform: translateY(0);
+}
+
+/* ==========================================
+   CAREER DASHBOARD
+   ========================================== */
+
+.career-dashboard {
+  margin: 0 auto 40px;
+  padding: 28px;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 24px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.06);
+}
+
+.dashboard-header {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 25px;
+}
+
+.dashboard-icon {
+  width: 72px;
+  height: 72px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 20px;
+  background: linear-gradient(135deg, #eff6ff, #dbeafe);
+  font-size: 36px;
+}
+
+.dashboard-header h2 {
+  margin: 0 0 8px;
+  font-size: 26px;
+  font-weight: 800;
+  color: #111827;
+}
+
+.dashboard-header p {
+  margin: 0;
+  color: #6b7280;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.dashboard-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+}
+
+.dashboard-stat {
+  padding: 20px 15px;
+  text-align: center;
+  background: #f8fafc;
+  border: 1px solid #e5e7eb;
+  border-radius: 16px;
+}
+
+.dashboard-stat strong {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 24px;
+}
+
+.dashboard-stat span {
+  display: block;
+  margin-bottom: 6px;
+  color: #6b7280;
+  font-size: 13px;
+}
+
+.dashboard-stat b {
+  display: block;
+  color: #111827;
+  font-size: 15px;
+}
+/* ==========================================
+   PATH COMPLETE CARD
+   ========================================== */
+
+.path-complete-card {
+  margin-top: 25px;
+  padding: 28px;
+  text-align: center;
+
+  background: linear-gradient(
+    135deg,
+    #f0fdf4,
+    #dcfce7
+  );
+
+  border: 1px solid #86efac;
+  border-radius: 22px;
+
+  box-shadow:
+    0 10px 25px rgba(22, 163, 74, 0.10);
+}
+
+.path-complete-icon {
+  font-size: 48px;
+  margin-bottom: 10px;
+}
+
+.path-complete-card h3 {
+  margin: 0 0 10px;
+  color: #166534;
+  font-size: 24px;
+  font-weight: 800;
+}
+
+.path-complete-card p {
+  margin: 0;
+  color: #4b5563;
+  font-size: 15px;
+  line-height: 1.8;
+}
+/* ==========================================
+   ROADMAP PROGRESS
+   ========================================== */
+
+.roadmap-progress {
+  margin-bottom: 28px;
+  padding: 20px;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 18px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.04);
+}
+
+.roadmap-progress-info {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 12px;
+  color: #4b5563;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.roadmap-progress-info strong {
+  color: #2563eb;
+  font-size: 18px;
+}
+
+.roadmap-progress-bar {
+  width: 100%;
+  height: 12px;
+  overflow: hidden;
+  background: #e5e7eb;
+  border-radius: 999px;
+}
+
+.roadmap-progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #2563eb, #4f46e5);
+  transition: width 0.5s ease;
+}
+
+/* ==========================================
+   ROADMAP STEPS - POLISH
+   ========================================== */
+
+.roadmap-step {
+  border-radius: 18px;
+  padding: 18px 20px;
+  margin-bottom: 14px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.roadmap-step.unlocked:hover {
+  transform: translateX(-4px);
+  box-shadow: 0 8px 20px rgba(37, 99, 235, 0.10);
+}
+
+.roadmap-step.completed {
+  border-color: #bbf7d0;
+}
+
+.roadmap-step.active {
+  transform: translateX(-5px);
+  box-shadow: 0 10px 25px rgba(37, 99, 235, 0.14);
+}
+
+.roadmap-number {
+  width: 46px;
+  height: 46px;
+  flex-shrink: 0;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.roadmap-content h3 {
+  margin: 4px 0 0;
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.roadmap-content span {
+  font-size: 12px;
+  font-weight: 700;
+  color: #6b7280;
+}
+
+.roadmap-status {
+  min-width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+}
+
+/* ==========================================
+   LESSON CARD - POLISH
+   ========================================== */
+
+.lesson-card {
+  margin-top: 25px;
+  padding: 30px;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 22px;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.06);
+}
+
+.lesson-card h2 {
+  margin: 0 0 12px;
+  font-size: 26px;
+  font-weight: 800;
+  color: #111827;
+}
+
+.lesson-card p {
+  margin: 0 0 18px;
+  color: #6b7280;
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+.lesson-card h3 {
+  margin: 24px 0 12px;
+  font-size: 18px;
+  font-weight: 800;
+  color: #1f2937;
+}
+
+.lesson-card ul {
+  margin: 0;
+  padding-right: 22px;
+}
+
+.lesson-card li {
+  margin-bottom: 10px;
+  color: #4b5563;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.lesson-card button {
+  margin-top: 20px;
+  padding: 12px 22px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #2563eb, #4f46e5);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.lesson-card button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(37, 99, 235, 0.22);
+}
+
+/* ============================= */
+/* XP Progress Bar */
+/* ============================= */
+
+.xp-progress {
+  width: 100%;
+  height: 8px;
+  margin-top: 8px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.xp-progress-bar {
+  height: 100%;
+  border-radius: 20px;
+  background: linear-gradient(90deg, #00c8ff, #4f8cff);
+  transition: width 0.5s ease;
+}
+
+/* ==========================================
+   CSS EDITOR
+   ========================================== */
+
+.css-editor {
+  margin-top: 25px;
+  padding: 20px;
+  background: #f8fafc;
+  border: 1px solid #e5e7eb;
+  border-radius: 16px;
+}
+
+.css-editor h3 {
+  margin: 0 0 15px;
+  font-size: 18px;
+  font-weight: 800;
+  color: #1f2937;
+}
+
+.css-editor textarea {
+  width: 100%;
+  min-height: 220px;
+  padding: 16px;
+
+  border: 1px solid #d1d5db;
+  border-radius: 12px;
+
+  background: #111827;
+  color: #e5e7eb;
+
+  font-family: "Courier New", monospace;
+  font-size: 14px;
+  line-height: 1.7;
+
+  direction: ltr;
+  text-align: left;
+
+  resize: vertical;
+  outline: none;
+}
+
+.css-editor textarea:focus {
+  border-color: #6366f1;
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.12);
+}
+
+.css-preview {
+  margin-top: 20px;
+  padding: 20px;
+
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+
+  min-height: 150px;
+}
+
+.css-preview h4 {
+  margin: 0 0 15px;
+  color: #374151;
+  font-size: 15px;
+}
+
+/* ==========================================
+   CERTIFICATE
+========================================== */
+
+.certificate-modal {
+  margin-top: 25px;
+  padding: 30px;
+  background: #f8fafc;
+  border: 1px solid #dbe3ef;
+  border-radius: 24px;
+}
+
+.certificate-card {
+  max-width: 750px;
+  margin: 0 auto;
+  padding: 45px;
+  text-align: center;
+
+  background: #ffffff;
+  border: 3px solid #d4af37;
+  border-radius: 20px;
+
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.10);
+}
+
+.certificate-card h2 {
+  margin-bottom: 25px;
+  color: #1e3a8a;
+  font-size: 32px;
+}
+
+.certificate-card h3 {
+  margin: 20px 0;
+  color: #111827;
+  font-size: 28px;
+}
+
+.certificate-card p {
+  color: #4b5563;
+  font-size: 17px;
+  line-height: 1.8;
+}
+
+.certificate-card button {
+  margin-top: 25px;
+  padding: 12px 25px;
+  border: none;
+  border-radius: 10px;
+  background: #1e3a8a;
+  color: white;
+  cursor: pointer;
+  font-size: 15px;
+}
+
+/* ==========================================
+   PROFESSIONAL CERTIFICATE DESIGN
+========================================== */
+
+.certificate-card {
+  position: relative;
+  overflow: hidden;
+  padding: 55px 45px;
+
+  background:
+    linear-gradient(
+      135deg,
+      #ffffff,
+      #f8fafc
+    );
+
+  border: 4px solid #d4af37;
+  border-radius: 24px;
+
+  box-shadow:
+    0 20px 45px rgba(0, 0, 0, 0.12);
+}
+
+.certificate-card::before {
+  content: "✦";
+  position: absolute;
+  top: 15px;
+  left: 20px;
+
+  font-size: 32px;
+  color: #d4af37;
+}
+
+.certificate-card::after {
+  content: "✦";
+  position: absolute;
+  bottom: 15px;
+  right: 20px;
+
+  font-size: 32px;
+  color: #d4af37;
+}
+
+.certificate-card h2 {
+  color: #1e3a8a;
+  font-size: 36px;
+  font-weight: 800;
+  margin-bottom: 30px;
+}
+
+.certificate-card h3:first-of-type {
+  color: #111827;
+  font-size: 32px;
+  margin: 25px 0 10px;
+}
+
+.certificate-card h3:nth-of-type(2) {
+  color: #1e3a8a;
+  font-size: 24px;
+  margin-bottom: 25px;
+}
+
+.certificate-card p {
+  color: #4b5563;
+  font-size: 16px;
+  line-height: 1.9;
+}
+
+.certificate-card button {
+  margin-top: 30px;
+  padding: 12px 28px;
+
+  background: #1e3a8a;
+  color: #ffffff;
+
+  border: none;
+  border-radius: 10px;
+
+  font-size: 15px;
+  font-weight: 700;
+
+  cursor: pointer;
+}
+
+/* ==========================================
+   LEARNER PROFILE
+========================================== */
+
+.learner-profile-card {
+  margin-top: 25px;
+  padding: 25px;
+
+  background: #ffffff;
+  border: 1px solid #dbe3ef;
+  border-radius: 20px;
+
+  box-shadow:
+    0 10px 25px rgba(0, 0, 0, 0.06);
+}
+
+.learner-profile-header {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+
+  padding-bottom: 20px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.learner-avatar {
+  width: 60px;
+  height: 60px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #eff6ff;
+  border-radius: 50%;
+
+  font-size: 30px;
+}
+
+.learner-profile-header h3 {
+  margin: 0 0 5px;
+
+  color: #111827;
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.learner-profile-header p {
+  margin: 0;
+
+  color: #6b7280;
+  font-size: 14px;
+}
+
+.learner-profile-info {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+
+  margin-top: 20px;
+}
+
+.learner-profile-info > div {
+  padding: 15px;
+
+  background: #f8fafc;
+  border-radius: 14px;
+
+  text-align: center;
+}
+
+.learner-profile-info span {
+  display: block;
+
+  margin-bottom: 8px;
+
+  color: #6b7280;
+  font-size: 13px;
+}
+
+.learner-profile-info strong {
+  display: block;
+
+  color: #1e3a8a;
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.learner-certificate-status {
+  margin-top: 20px;
+  padding: 12px;
+
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  border-radius: 12px;
+
+  color: #166534;
+  font-size: 14px;
+  font-weight: 700;
+
+  text-align: center;
+}
