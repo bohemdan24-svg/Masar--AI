@@ -240,7 +240,19 @@ function showResult() {
     }
 
     const career = careerData[careerKey];
+// ==========================================
+// Save Selected Career
+// ==========================================
 
+localStorage.setItem(
+    "selectedCareer",
+    careerKey
+);
+
+console.log(
+    "🎯 Selected Career Saved:",
+    careerKey
+);
     const percent =
         Math.round((highest / questions.length) * 100);
 

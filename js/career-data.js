@@ -45,35 +45,70 @@ const careerData = {
 courses: [
 
     {
+        id: "web_elzero",
+
         title: "Elzero Web School",
+
         provider: "YouTube",
+
         duration: "200+ ساعة",
+
         level: "مبتدئ",
+
         price: "مجاني",
+
+        access: "free",
+
         language: "العربية",
+
         image: "🎥",
+
         link: "https://www.youtube.com/@ElzeroWebSchool"
     },
 
+
     {
+        id: "web_freecodecamp",
+
         title: "freeCodeCamp",
+
         provider: "freeCodeCamp",
+
         duration: "300+ ساعة",
+
         level: "مبتدئ - متوسط",
+
         price: "مجاني",
+
+        access: "free",
+
         language: "الإنجليزية",
+
         image: "💻",
+
         link: "https://www.freecodecamp.org/learn"
     },
 
+
     {
+        id: "web_cs50",
+
         title: "CS50 Web",
+
         provider: "Harvard",
+
         duration: "12 أسبوع",
+
         level: "متوسط",
+
         price: "مجاني",
+
+        access: "free",
+
         language: "الإنجليزية",
+
         image: "🎓",
+
         link: "https://cs50.harvard.edu/web/"
     }
 
@@ -85,7 +120,53 @@ courses: [
             "Portfolio شخصي",
             "Web Application كاملة"
         ],
+        // ======================================
+        // LEARNING JOURNEY
+        // ======================================
 
+        learningPath: {
+
+            HTML: {
+                course: "Elzero Web School",
+                project: "Landing Page احترافية"
+            },
+
+            CSS: {
+                course: "Elzero Web School",
+                project: "Portfolio شخصي"
+            },
+
+            JavaScript: {
+                course: "freeCodeCamp",
+                project: "Web Application كاملة"
+            },
+
+            Bootstrap: {
+                course: "freeCodeCamp",
+                project: "Landing Page احترافية"
+            },
+
+            React: {
+                course: "freeCodeCamp",
+                project: "Web Application كاملة"
+            },
+
+            "Node.js": {
+                course: "CS50 Web",
+                project: "Web Application كاملة"
+            },
+
+            Express: {
+                course: "CS50 Web",
+                project: "Web Application كاملة"
+            },
+
+            MongoDB: {
+                course: "CS50 Web",
+                project: "Web Application كاملة"
+            }
+
+        },
         level: "مناسب للمبتدئين",
 
         tools: [
@@ -374,4 +455,7 @@ courses: [
 
     }
 
+};
+export {
+    careerData
 };

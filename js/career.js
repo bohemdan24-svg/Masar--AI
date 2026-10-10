@@ -186,5 +186,4 @@ career.tip;
 //========================
 
 startLearningBtn.href =
-`dashboard.html?career=${careerKey}`;
-
+`dashboard(2).html?career=${careerKey}`;

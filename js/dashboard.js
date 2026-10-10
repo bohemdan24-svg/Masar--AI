@@ -1,951 +1,860 @@
 /* ==========================================
-        MASAR AI V5
+        MASAR AI V6
         DASHBOARD ENGINE
-        PART 1
+        CLEAN STABLE CONTROLLER
 ========================================== */
 
+import { auth } from "./firebase-config.js";
+
+import {
+    onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/12.1.0/firebase-auth.js";
+
+
+import { calculateXP } from "./dashboard/xp.js";
+
+import { calculateLevel } from "./dashboard/level.js";
+
+import { calculateAchievements } from "./dashboard/achievements.js";
+
+import { calculateBadges } from "./dashboard/badges.js";
+
+import { updateAnalytics } from "./dashboard/analytics.js";
+import { syncProgress } from "./dashboard/progress.sync.js";
+import {
+    updateHero,
+    updateStats,
+    updateProgress,
+    updateLevelUI,
+    updateProfileUI,
+    updateXPUI,
+    updateAchievements,
+    updateBadges
+} from "./dashboard/ui.js";
+
+import { loadRoadmap }
+from "./dashboard/roadmap.js";
+
+import { loadCourses }
+from "./dashboard/courses.js";
+
+import { loadProjects }
+from "./dashboard/projects.js";
+console.log("🧪 BEFORE DAILY MISSION IMPORT");
+import { careerData } from "./career-data.js";
+import {
+    getDailyMission,
+    completeDailyMission,
+    isDailyMissionCompleted,
+    getDailyMissionXP
+} from "./dashboard/daily-mission.js";
+
+console.log("🧪 AFTER DAILY MISSION IMPORT");
+console.log("🎯 Daily Mission Import Check:", {
+    getDailyMission,
+    completeDailyMission,
+    isDailyMissionCompleted,
+    getDailyMissionXP
+});
+/* ==========================================
+        DASHBOARD STATE
+========================================== */
+
+let currentCareerKey = null;
 
 let currentCareer = null;
-let progressKey = "";
 
 let progressData = {
+
     completed: [],
+
     percent: 0
+
 };
-document.addEventListener(
-"DOMContentLoaded",
-()=>{
 
+let userStats = {
 
-console.log(
-"Dashboard V5 Loaded 🚀"
-);
+    xp: 0,
 
+    level: "Explorer",
 
+    achievements: [],
 
-/* ==========================
-        GET CAREER
-========================== */
+    badges: []
 
-
-const urlParams =
-new URLSearchParams(
-window.location.search
-);
-
-
-
-const careerKey =
-urlParams.get("career")
-||
-localStorage.getItem(
-"selectedCareer"
-)
-||
-"web";
-progressKey =
-`masarProgress_${careerKey}`;
-
-
-console.log(
-"Career:",
-careerKey
-);
-
-
-
-
-currentCareer =
-careerData[careerKey];
-
-
-
-
-
-if(!currentCareer){
-
-
-console.error(
-"Career Not Found"
-);
-
-
-return;
-
-
-}
-
-const analyticsCourses =
-document.getElementById("analyticsCourses");
-
-const analyticsHours =
-document.getElementById("analyticsHours");
-
-if(analyticsCourses){
-
-analyticsCourses.textContent =
-currentCareer.courses.length;
-
-}
-
-if(analyticsHours){
-
-analyticsHours.textContent =
-currentCareer.learningTime;
-
-}
-
-
-
-
-/* ==========================
-        SAVE CAREER
-========================== */
-
-
-localStorage.setItem(
-"selectedCareer",
-careerKey
-);
-
-
-
-
-
-
-
-/* ==========================
-        HERO
-========================== */
-
-
-const title =
-document.getElementById(
-"dashboardCareer"
-);
-
-
-
-const description =
-document.getElementById(
-"dashboardDescription"
-);
-
-
-
-
-
-if(title){
-
-title.innerHTML =
-`
-${currentCareer.icon}
-${currentCareer.title}
-`;
-
-}
-
-
-
-
-if(description){
-
-description.textContent =
-currentCareer.description;
-
-}
-
-
-
-
-
-
-
-/* ==========================
-        STATS
-========================== */
-
-
-
-const coursesCount =
-document.getElementById(
-"coursesCount"
-);
-
-
-
-const projectsCount =
-document.getElementById(
-"projectsCount"
-);
-
-
-
-const learningHours =
-document.getElementById(
-"learningHours"
-);
-
-
-
-
-
-if(coursesCount){
-
-coursesCount.textContent =
-currentCareer.courses.length;
-
-}
-
-
-
-
-
-if(projectsCount){
-
-projectsCount.textContent =
-currentCareer.projects.length;
-
-}
-
-
-
-
-
-if(learningHours){
-
-learningHours.textContent =
-currentCareer.learningTime;
-
-}
-
-
-
-
-
-/* ==========================
-        ROADMAP
-========================== */
-
-
-const roadmapContainer =
-document.getElementById(
-"roadmapContainer"
-);
-
-
-
-
-if(roadmapContainer){
-
-
-
-roadmapContainer.innerHTML="";
-
-
-
-currentCareer.roadmap.forEach(
-(step,index)=>{
-
-
-
-roadmapContainer.innerHTML +=
-
-`
-
-<div class="road-card">
-
-
-<div class="road-number">
-
-${index+1}
-
-</div>
-
-
-
-<div class="road-title">
-
-${step}
-
-</div>
-
-
-
-</div>
-
-`;
-
-
-
-});
-
-
-}
-
-
-
-
-
-
-
-/* ==========================
-        COURSES
-========================== */
-
-
-const coursesContainer =
-document.getElementById(
-"coursesContainer"
-);
-
-
-
-if(coursesContainer){
-
-
-coursesContainer.innerHTML="";
-
-
-
-currentCareer.courses.forEach(
-(course)=>{
-
-
-coursesContainer.innerHTML +=
-
-`
-
-<div class="course-card">
-
-
-<div class="course-icon">
-
-${course.image || "🎓"}
-
-</div>
-
-
-
-<h3>
-
-${course.title}
-
-</h3>
-
-
-
-<p>
-
-📌 ${course.provider}
-
-</p>
-
-
-
-<div class="course-info">
-
-<span>
-
-⏱️ ${course.duration || "غير محددة"}
-
-</span>
-
-
-<span>
-
-⭐ ${course.level || "مبتدئ"}
-
-</span>
-
-
-</div>
-
-
-
-<a
-
-href="${course.link}"
-
-target="_blank"
-
-class="btn">
-
-ابدأ التعلم 🚀
-
-</a>
-
-
-
-</div>
-
-`;
-
-
-
-});
-
-
-}
-/* ==========================
-        PROJECTS
-========================== */
-
-
-const projectsContainer =
-document.getElementById(
-"projectsContainer"
-);
-
-
-
-
-if(projectsContainer){
-
-
-projectsContainer.innerHTML="";
-
-
-
-currentCareer.projects.forEach(
-(project)=>{
-
-
-projectsContainer.innerHTML +=
-
-`
-
-<div class="project-card">
-
-
-<div class="project-icon">
-
-🚀
-
-</div>
-
-
-
-<h3>
-
-${project}
-
-</h3>
-
-
-
-<p>
-
-طبق المهارات من خلال مشروع عملي.
-
-</p>
-
-
-
-</div>
-
-`;
-
-
-
-});
-
-
-}
-
-
-
-
-console.log(
-"Dashboard Part 1 Ready ✅"
-);
-
-
-
-});
+};
 
 
 /* ==========================================
-        MASAR AI V5
-        PROGRESS SYSTEM
+        LOG
 ========================================== */
 
+console.log(
+    "Masar AI V6 Dashboard Loaded 🚀"
+);
 
 
-const savedProgress =
-localStorage.getItem(progressKey);
-if(savedProgress){
+/* ==========================================
+        GET CAREER KEY
+========================================== */
 
-    try{
+function getCareerKey() {
 
-        progressData =
-        JSON.parse(savedProgress);
-
-    }catch(e){
-
-        console.error(
-            "Progress Load Error",
-            e
+    const params =
+        new URLSearchParams(
+            window.location.search
         );
 
-        progressData = {
-            completed: [],
-            percent: 0
-        };
-
-    }
-
-}
-
-
-
-function updateProgress(){
-
-
-
-const total =
-currentCareer.roadmap.length;
-
-
-
-const completed =
-progressData.completed.length;
-
-
-
-let percent = 0;
-
-
-
-if(total){
-
-percent =
-Math.round(
-(completed / total) * 100
-);
+    return (
+        params.get("career") ||
+        localStorage.getItem("selectedCareer") ||
+        "web"
+    );
 
 }
-
-
-
-progressData.percent =
-percent;
-
-
-
-localStorage.setItem(
-progressKey,
-JSON.stringify(progressData)
-);
-
-updateAchievements();
-
-const progressPercent =
-document.getElementById(
-"progressPercent"
-);
-
-
-
-if(progressPercent){
-
-progressPercent.textContent =
-percent + "%";
-const completedBox =
-document.getElementById("completedLessons");
-
-
-if(completedBox){
-
-    completedBox.style.transform="scale(1.1)";
-
-    setTimeout(()=>{
-
-        completedBox.style.transform="scale(1)";
-
-    },250);
-
-}}
-const progressFill =
-document.getElementById(
-"progressFill"
-);
-
-if(progressFill){
-
-progressFill.style.width =
-percent + "%";
-
-}
-/* ==========================
-        LIVE STATS
-========================== */
-
-const completedLessons =
-document.getElementById("completedLessons");
-
-const remainingLessons =
-document.getElementById("remainingLessons");
-
-const totalLessons =
-document.getElementById("totalLessons");
-
-if(completedLessons){
-
-completedLessons.textContent = completed;
-
-}
-
-if(remainingLessons){
-
-remainingLessons.textContent =
-total - completed;
-
-}
-
-if(totalLessons){
-
-totalLessons.textContent =
-total;
-
-}
-
-}
-
-
-
-
-
-
-
-function activateRoadmap(){
-
-
-
-const roadmapCards =
-document.querySelectorAll(
-".road-card"
-);
-
-console.log(
-"Saved Progress:",
-progressData.completed
-);
-
-
-roadmapCards.forEach(
-(card,index)=>{
-
-
-
-if(
-progressData.completed.includes(index)
-){
-
-card.classList.add(
-"completed"
-);
-
-console.log(
-"Completed Class Added",
-card
-);
-}
-
-
-
-
-card.onclick = ()=>{
-
-
-if(
-progressData.completed.includes(index)
-){
-
-return;
-
-}
-
-
-progressData.completed.push(index);
-
-
-
-card.classList.add(
-"completed"
-);
-
-
-
-updateProgress();
-const analyticsLevel =
-document.getElementById("analyticsLevel");
-
-
-if(analyticsLevel){
-
-    let level = "";
-
-    if(progressData.percent < 20){
-
-        level = "Explorer";
-
-    }
-    else if(progressData.percent < 40){
-
-        level = "Learner";
-
-    }
-    else if(progressData.percent < 60){
-
-        level = "Developer";
-
-    }
-    else if(progressData.percent < 80){
-
-        level = "Professional";
-
-    }
-    else{
-
-        level = "Master 👑";
-
-    }
-
-
-    analyticsLevel.textContent = level;
-
-}const xpFill =
-document.getElementById("xpFill");
-
-if(xpFill){
-
-const maxXP =
-currentCareer.roadmap.length * 100;
-
-xpFill.style.width =
-(xp / maxXP) * 100 + "%";
-
-}
-const xpPoints =
-document.getElementById("xpPoints");
-
-if(xpPoints){
-
-xpPoints.textContent =
-xp + " XP";
-
-}
-updateAchievements();
-
-
-
-console.log(
-"Completed Step:",
-index
-);
-
-
-};
-
-
-});
-
-
-}
-
-
-
-
-
-
-
-setTimeout(()=>{
-
-activateRoadmap();
-
-updateProgress();
-
-},100);
-
-
-
-
-console.log(
-"Progress System Ready ✅"
-);
 
 
 /* ==========================================
-        MASAR AI V5
-        ACHIEVEMENTS + CERTIFICATE
-        PART 3
+        LOAD CAREER
 ========================================== */
 
+function loadCareer() {
+
+    currentCareerKey =
+        getCareerKey();
 
 
-function updateAchievements(){
+    /*
+        careerData is loaded before dashboard.js
+        from dashboard.html.
+    */
+
+    if (
+        typeof careerData === "undefined"
+    ) {
+
+        console.error(
+            "❌ careerData is not available."
+        );
+
+        return false;
+
+    }
 
 
-const achievementCount =
-document.getElementById(
-"achievementCount"
-);
+    currentCareer =
+        careerData[currentCareerKey];
 
 
+    if (!currentCareer) {
 
-let achievements = 0;
+        console.warn(
+            "⚠️ Career not found:",
+            currentCareerKey
+        );
 
+        currentCareerKey = "web";
 
+        currentCareer =
+            careerData.web;
 
-
-if(
-progressData.completed.length >= 1
-){
-
-achievements++;
-
-}
-
-
+    }
 
 
-
-if(
-progressData.completed.length >= 3
-){
-
-achievements++;
-
-}
+    localStorage.setItem(
+        "selectedCareer",
+        currentCareerKey
+    );
 
 
+    console.log(
+        "Current Career:",
+        currentCareerKey
+    );
 
 
-
-if(
-progressData.percent >= 100
-){
-
-achievements++;
-
-}
-
-
-
-
-
-
-if(achievementCount){
-
-
-achievementCount.textContent =
-achievements;
-const analyticsAchievements =
-document.getElementById(
-"analyticsAchievements"
-);
-
-if(analyticsAchievements){
-
-analyticsAchievements.textContent =
-achievements;
-
-}
+    return true;
 
 }
 
 
+/* ==========================================
+        LOAD LOCAL PROGRESS
+========================================== */
+
+function loadProgress() {
+
+    const key =
+        `masarProgress_${currentCareerKey}`;
+
+
+    const saved =
+        localStorage.getItem(key);
+
+
+    if (saved) {
+
+        try {
+
+            const parsed =
+                JSON.parse(saved);
+
+
+            progressData = {
+
+                completed:
+                    Array.isArray(parsed.completed)
+                        ? parsed.completed
+                        : [],
+
+                percent:
+                    Number(parsed.percent) || 0
+
+            };
+
+        }
+
+        catch (error) {
+
+            console.warn(
+                "⚠️ Invalid progress data. Resetting.",
+                error
+            );
+
+            progressData = {
+
+                completed: [],
+
+                percent: 0
+
+            };
+
+        }
+
+    }
+
+
+    console.log(
+        "Progress Loaded:",
+        progressData
+    );
 
 }
 
+// ==========================================
+// LOAD PROJECT PROGRESS
+// ==========================================
 
+function loadProjectProgress() {
 
+    const key =
+        `masarProjects_${currentCareerKey}`;
 
+    const saved =
+        localStorage.getItem(key);
 
+    if (!saved) {
 
+        return {};
 
-updateAchievements();
+    }
 
+    try {
 
+        const parsed =
+            JSON.parse(saved);
 
+        if (
+            parsed &&
+            typeof parsed === "object" &&
+            !Array.isArray(parsed)
+        ) {
 
+            return parsed;
 
+        }
 
+    }
 
-/* ==========================
-        CERTIFICATE
-========================== */
+    catch (error) {
 
+        console.warn(
+            "⚠️ Invalid project progress data.",
+            error
+        );
 
-const certificateBtn =
-document.getElementById(
-"certificateBtn"
-);
+    }
 
-
-
-
-
-if(certificateBtn){
-
-
-certificateBtn.addEventListener(
-"click",
-()=>{
-
-
-
-if(
-progressData.percent < 100
-){
-
-
-alert(
-"🔒 أكمل المسار بنسبة 100% للحصول على الشهادة"
-);
-
-
-return;
-
+    return {};
 
 }
+/* ==========================================
+        CALCULATE USER STATS
+========================================== */
+
+function calculateUserStats() {
+
+    /*
+        XP
+    */
+
+const projectProgress =
+    loadProjectProgress();
 
 
+userStats.xp =
+    calculateXP(
+        progressData,
+        projectProgress
+    );
 
-
-
-alert(
-"🎉 مبروك! يمكنك إصدار شهادة Masar AI"
-);
-
-
-
-});
-
-
-
-}
-
-
-
-
-
-
-
-/* ==========================
-        LAST VISIT
-========================== */
-
-
-localStorage.setItem(
-"lastDashboardVisit",
-new Date().toLocaleDateString()
-);
-
-
-
+    /*
+        Level
+        level.js expects percent.
+    */
+userStats.level =
+    calculateLevel(
+        userStats.xp
+    );
 
 console.log(
-"Dashboard V5 Complete 🚀"
+    "🏆 Calculated Level:",
+    userStats.level
+);    /*
+        Achievements
+    */
+
+userStats.achievements =
+    calculateAchievements(
+        progressData,
+        userStats.xp,
+        projectProgress
+    );
+
+    /*
+        Badges
+    */
+
+    userStats.badges =
+        calculateBadges(
+            userStats.achievements
+        );
+
+
+    console.log(
+        "User Stats:",
+        userStats
+    );
+
+}
+
+
+
+
+
+
+/* ==========================================
+        ROADMAP STEP TOGGLE
+========================================== */
+
+async function handleRoadmapStep(index) {
+
+    if (!currentCareer) {
+
+        console.warn(
+            "⚠️ Career not loaded."
+        );
+
+        return;
+    }
+
+
+    // ==========================================
+    // TOGGLE STEP
+    // ==========================================
+
+    const position =
+        progressData.completed.indexOf(index);
+
+    if (position === -1) {
+
+        // Complete step
+        progressData.completed.push(index);
+
+        // Complete daily mission once per day
+        if (!isDailyMissionCompleted()) {
+
+            completeDailyMission();
+
+            console.log(
+                "🎯 Daily Mission Completed +50 XP"
+            );
+        }
+
+    } else {
+
+        // Uncomplete step
+        progressData.completed.splice(
+            position,
+            1
+        );
+    }
+
+
+    // ==========================================
+    // SORT COMPLETED STEPS
+    // ==========================================
+
+    progressData.completed.sort(
+        (a, b) => a - b
+    );
+
+
+    // ==========================================
+    // CALCULATE PERCENT
+    // ==========================================
+
+    const totalSteps =
+        currentCareer.roadmap.length;
+
+    progressData.percent =
+        totalSteps > 0
+            ? Math.round(
+                (
+                    progressData.completed.length /
+                    totalSteps
+                ) * 100
+            )
+            : 0;
+
+
+    console.log(
+        "📈 Progress Updated:",
+        progressData
+    );
+
+
+    // ==========================================
+    // RECALCULATE STATS
+    // ==========================================
+
+    calculateUserStats();
+
+
+    // ==========================================
+    // UPDATE UI
+    // ==========================================
+
+    updateDashboardUI();
+
+
+    // ==========================================
+    // ANALYTICS
+    // ==========================================
+
+    updateDashboardAnalytics();
+
+
+    // ==========================================
+    // SAVE LOCAL
+    // ==========================================
+
+    saveLocalProgress();
+
+
+    // ==========================================
+    // SYNC FIREBASE
+    // ==========================================
+
+    await syncProgress(
+
+        currentCareerKey,
+
+        progressData,
+
+        userStats
+
+    );
+
+
+    console.log(
+        "🔄 Roadmap Progress Synced"
+    );
+
+    updateDailyMission();
+}
+/* ==========================================
+        UPDATE DASHBOARD UI
+========================================== */
+
+function updateDashboardUI() {
+
+    if (!currentCareer) return;
+
+
+    /*
+        Hero
+    */
+
+    updateHero(
+        currentCareer
+    );
+
+
+    /*
+        Statistics
+    */
+
+    updateStats(
+        currentCareer
+    );
+
+
+    /*
+        Progress
+    */
+
+    updateProgress(
+        progressData,
+        currentCareer.roadmap.length
+    );
+
+
+    /*
+        XP
+    */
+
+updateXPUI(
+    userStats.xp,
+    currentCareer
 );
+
+updateLevelUI(
+    userStats.level
+);
+
+updateProfileUI(
+    progressData,
+    userStats.xp
+);
+
+updateAchievements(
+    userStats.achievements
+);
+/*
+    Badges
+*/
+
+updateBadges(
+    userStats.badges
+);
+
+    /*
+        Roadmap
+    */
+
+loadRoadmap(
+    currentCareer,
+    progressData,
+    handleRoadmapStep
+);
+
+    /*
+        Courses
+    */
+
+    loadCourses(
+        currentCareer
+    );
+
+
+    /*
+        Projects
+    */
+
+    loadProjects(
+        currentCareer
+    );
+
+
+    console.log(
+        "🎨 Dashboard UI Updated"
+    );
+
+}
+
+
+/* ==========================================
+        SAVE LOCAL PROGRESS
+========================================== */
+
+function saveLocalProgress() {
+
+    const key =
+        `masarProgress_${currentCareerKey}`;
+
+
+    localStorage.setItem(
+        key,
+        JSON.stringify(progressData)
+    );
+
+
+    console.log(
+        "💾 Local Progress Saved"
+    );
+
+}
+
+
+/* ==========================================
+        UPDATE ANALYTICS
+========================================== */
+
+function updateDashboardAnalytics() {
+
+    if (!currentCareer) return;
+
+    const projectProgress =
+        loadProjectProgress();
+
+    updateAnalytics(
+        currentCareer,
+        progressData,
+        userStats.xp,
+        projectProgress
+    );
+
+}
+
+/* ==========================================
+        FIREBASE PROFILE DATA
+========================================== */
+
+async function saveDashboardData() {
+
+    const synced =
+        await syncProgress(
+            currentCareerKey,
+            progressData,
+            userStats
+        );
+
+    if (synced) {
+
+        console.log(
+            "☁️ Dashboard Data Saved"
+        );
+
+    }
+
+}
+/* ==========================================
+        WAIT FOR FIREBASE AUTH
+========================================== */
+
+function waitForUser() {
+
+    return new Promise(
+        (resolve) => {
+
+            const unsubscribe =
+                onAuthStateChanged(
+                    auth,
+                    (user) => {
+
+                        unsubscribe();
+
+                        resolve(user);
+
+                    }
+                );
+
+        }
+    );
+
+}
+
+/* ==========================================
+        UPDATE DAILY MISSION
+========================================== */
+
+function updateDailyMission() {
+
+    const container =
+        document.getElementById(
+            "dailyMissionContainer"
+        );
+
+    if (!container) {
+
+        console.warn(
+            "⚠️ Daily Mission Container not found."
+        );
+
+        return;
+
+    }
+
+    const mission =
+        getDailyMission(
+            progressData
+        );
+
+    const completed =
+        isDailyMissionCompleted();
+
+    container.innerHTML = `
+
+        <div class="daily-mission-card">
+
+            <h3>
+                ${mission.title}
+            </h3>
+
+            <p>
+                ${mission.description}
+            </p>
+
+            <strong>
+                +${getDailyMissionXP()} XP
+            </strong>
+
+            <div>
+
+                ${
+                    completed
+                        ? "✅ تمت المهمة اليوم"
+                        : "🎯 المهمة متاحة"
+                }
+
+            </div>
+
+        </div>
+
+    `;
+
+    console.log(
+        "🎯 Daily Mission UI Updated:",
+        {
+            mission,
+            completed
+        }
+    );
+
+}
+/* ==========================================
+        DASHBOARD INITIALIZATION
+========================================== */
+
+async function initDashboard() {
+    updateDailyMission();
+    console.log(
+        "🚀 Initializing Dashboard..."
+    );
+
+
+    /*
+        1
+        Load Career
+    */
+
+    const careerLoaded =
+        loadCareer();
+
+
+    if (!careerLoaded) {
+
+        return;
+
+    }
+
+
+    /*
+        2
+        Load Local Progress
+    */
+
+    loadProgress();
+
+
+    /*
+        3
+        Calculate XP / Level /
+        Achievements / Badges
+    */
+
+    calculateUserStats();
+
+
+    /*
+        4
+        Update UI
+    */
+
+    updateDashboardUI();
+
+
+    /*
+        5
+        Analytics
+    */
+
+    updateDashboardAnalytics();
+
+
+    /*
+        6
+        Wait for Firebase Auth
+    */
+
+    const user =
+        await waitForUser();
+
+
+    if (user) {
+
+        console.log(
+            "🔐 Firebase User Ready:",
+            user.email
+        );
+
+
+        /*
+            7
+            Save dashboard data
+        */
+
+        await saveDashboardData();
+
+    }
+
+    else {
+
+        console.warn(
+            "⚠️ No authenticated Firebase user."
+        );
+
+    }
+
+
+    /*
+        8
+        Save local progress
+    */
+
+    saveLocalProgress();
+
+
+    console.log(
+        "Masar AI V6 Dashboard Ready 🚀"
+    );
+
+}
+
+
+/* ==========================================
+        START DASHBOARD
+========================================== */
+
+initDashboard();

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Masar AI | إنشاء حساب</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+
+        body{
+            font-family:Cairo,sans-serif;
+            background:#050816;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            height:100vh;
+        }
+
+        .register-box{
+
+            width:400px;
+            background:#10182b;
+            padding:35px;
+            border-radius:15px;
+            text-align:center;
+            color:#fff;
+
+        }
+
+        .register-box h2{
+
+            margin-bottom:25px;
+
+        }
+
+        .register-box input{
+
+            width:100%;
+            padding:14px;
+            margin:10px 0;
+            border:none;
+            border-radius:10px;
+            outline:none;
+
+        }
+
+        .register-box button{
+
+            width:100%;
+            padding:14px;
+            border:none;
+            background:#00C8FF;
+            color:#fff;
+            border-radius:10px;
+            cursor:pointer;
+            font-size:17px;
+            margin-top:15px;
+
+        }
+
+        .register-box p{
+
+            margin-top:20px;
+
+        }
+
+        .register-box a{
+
+            color:#00C8FF;
+            text-decoration:none;
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="register-box">
+
+    <h2>إنشاء حساب</h2>
+
+    <input
+        type="text"
+        id="name"
+        placeholder="الاسم">
+
+    <input
+        type="email"
+        id="email"
+        placeholder="البريد الإلكتروني">
+
+    <input
+        type="password"
+        id="password"
+        placeholder="كلمة المرور">
+
+    <button id="registerBtn">
+
+        إنشاء الحساب
+
+    </button>
+
+    <p>
+
+        لديك حساب بالفعل؟
+
+        <a href="login.html">
+
+            تسجيل الدخول
+
+        </a>
+
+    </p>
+
+</div>
+
+<script src="js/auth.js"></script>
+
+<script type="module" src="js/firebase-auth.js"></script>
+</body>
+
+</html>

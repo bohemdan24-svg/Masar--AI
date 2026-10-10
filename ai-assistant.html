@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        Masar AI | المساعد الذكي
+    </title>
+
+    <!-- ==========================================
+         MAIN CSS
+    =========================================== -->
+
+    <link
+        rel="stylesheet"
+        href="css/style.css"
+    >
+
+    <!-- ==========================================
+         AI ASSISTANT CSS
+    =========================================== -->
+
+<link
+    rel="stylesheet"
+href="css/ai-assistant.css"
+>
+
+    <!-- ==========================================
+         GOOGLE FONT
+    =========================================== -->
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+    <!-- ==========================================
+         FONT AWESOME
+    =========================================== -->
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    >
+
+</head>
+
+
+<body>
+<script>
+    self.FIREBASE_APPCHECK_DEBUG_TOKEN = true;
+</script>
+
+<!-- ==========================================
+     NAVBAR
+========================================== -->
+
+<header>
+
+    <nav class="navbar">
+
+        <div class="logo">
+
+            Masar
+            <span>AI</span>
+
+        </div>
+
+
+        <ul class="nav-links">
+
+            <li>
+
+                <a href="index.html">
+                    الرئيسية
+                </a>
+
+            </li>
+
+
+            <li>
+
+                <a href="career.html">
+                    المسارات
+                </a>
+
+            </li>
+
+
+            <li>
+
+                <a href="dashboard.html">
+                    لوحة التحكم
+                </a>
+
+            </li>
+
+        </ul>
+
+    </nav>
+
+</header>
+
+
+
+<!-- ==========================================
+     AI ASSISTANT
+========================================== -->
+
+<main class="ai-assistant-page">
+
+
+    <section class="ai-assistant-section">
+
+
+        <div class="container">
+
+
+            <!-- ==================================
+                 HEADER
+            =================================== -->
+
+            <div class="ai-header">
+
+                <div class="ai-header-icon">
+
+                    🤖
+
+                </div>
+
+
+                <div>
+
+                    <h1>
+                        Masar AI Assistant
+                    </h1>
+
+                    <p>
+                        مساعدك الذكي في رحلتك المهنية
+                    </p>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- ==================================
+                 CHAT CONTAINER
+            =================================== -->
+
+            <div class="ai-chat-container">
+
+
+                <!-- ==============================
+                     CHAT MESSAGES
+                =============================== -->
+
+                <div
+                    id="chatMessages"
+                    class="chat-messages"
+                >
+
+
+                    <!-- AI MESSAGE -->
+
+                    <div class="message ai-message">
+
+                        <div class="message-avatar">
+
+                            🤖
+
+                        </div>
+
+
+                        <div class="message-content">
+
+                            <strong>
+                                Masar AI
+                            </strong>
+
+                            <p>
+
+                                أهلاً بك 👋
+
+                                <br>
+
+                                أنا مساعدك الذكي في Masar AI.
+
+                                <br>
+
+                                اسألني عن مسارك المهني،
+                                المهارات التي تحتاجها،
+                                المشاريع أو ما يجب أن تتعلمه بعد ذلك.
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                </div>
+
+
+
+                <!-- ==============================
+                     QUICK QUESTIONS
+                =============================== -->
+
+                <div class="quick-questions">
+
+                    <span>
+                        💡 أسئلة سريعة
+                    </span>
+
+
+                    <div class="quick-buttons">
+
+                        <button
+                            type="button"
+                            class="quick-btn"
+                            data-question="ماذا أتعلم بعد ذلك؟"
+                        >
+
+                            ماذا أتعلم بعد ذلك؟
+
+                        </button>
+
+
+                        <button
+                            type="button"
+                            class="quick-btn"
+                            data-question="ما هو أفضل مشروع لي؟"
+                        >
+
+                            أفضل مشروع لي؟
+
+                        </button>
+
+
+                        <button
+                            type="button"
+                            class="quick-btn"
+                            data-question="ما المهارات التي أحتاجها؟"
+                        >
+
+                            ما المهارات التي أحتاجها؟
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- ==============================
+                     CHAT INPUT
+                =============================== -->
+
+                <form
+                    id="chatForm"
+                    class="chat-input-area"
+                >
+
+
+                    <input
+                        type="text"
+                        id="chatInput"
+                        placeholder="اكتب سؤالك هنا..."
+                        autocomplete="off"
+                    >
+
+
+                    <button
+                        type="submit"
+                        id="sendMessage"
+                        class="send-btn"
+                        aria-label="إرسال"
+                    >
+
+                        <i class="fas fa-paper-plane"></i>
+
+                    </button>
+
+
+                </form>
+
+
+            </div>
+
+
+        </div>
+
+
+    </section>
+
+
+</main>
+
+
+
+<!-- ==========================================
+     FOOTER
+========================================== -->
+
+<footer>
+
+    <div class="footer-content">
+
+        <h2>
+
+            Masar
+            <span>AI</span>
+
+        </h2>
+
+        <p>
+            Smart Career Learning Platform
+        </p>
+
+    </div>
+
+
+    <p class="copyright">
+
+        © 2026 Masar AI - All Rights Reserved
+
+    </p>
+
+</footer>
+
+
+
+<!-- ==========================================
+     AI ASSISTANT JS
+========================================== -->
+
+<script
+    type="module"
+    src="js/js/ai-assistant.js"
+></script>
+
+</body>
+
+</html>

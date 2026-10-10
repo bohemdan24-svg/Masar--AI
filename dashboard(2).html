@@ -1,0 +1,985 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+<title>
+Masar AI | Dashboard
+</title>
+<link
+    rel="icon"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🚀%3C/text%3E%3C/svg%3E"
+>
+
+<meta name="description"
+content="لوحة التعلم الذكية في Masar AI">
+
+<link rel="manifest" href="manifest.json">
+
+<meta name="theme-color" content="#16233a">
+
+<link rel="stylesheet" href="css/style.css">
+
+<link rel="stylesheet" href="css/dashboard.css">
+
+
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap"
+rel="stylesheet">
+
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+
+</head>
+
+
+
+<body>
+
+
+
+<!-- ==========================
+        NAVBAR
+========================== -->
+
+
+<header>
+
+<nav class="navbar">
+
+
+<div class="logo">
+
+Masar <span>AI</span>
+
+</div>
+
+<button id="logoutBtn" class="btn">
+    <i class="fas fa-sign-out-alt"></i>
+    تسجيل الخروج
+</button>
+
+<ul class="nav-links">
+
+
+<li>
+
+<a href="index.html">
+
+الرئيسية
+
+</a>
+
+</li>
+
+
+
+<li>
+
+<a href="career.html">
+
+المسارات
+
+</a>
+
+</li>
+
+
+
+<li>
+
+<a href="assessment.html">
+
+الاختبار
+
+</a>
+
+</li>
+
+
+</ul>
+
+
+
+</nav>
+
+</header>
+
+
+
+
+
+<!-- ==========================
+        HERO V5.5
+========================== -->
+
+<section class="dashboard-hero">
+
+    <div class="container">
+
+        <div class="hero-content">
+
+            <!-- LEFT -->
+
+            <div class="hero-text">
+
+                <span class="dashboard-badge">
+                    🚀 مرحبًا بك في Masar AI
+                </span>
+
+                <h1 id="dashboardCareer">
+                    💻 Full Stack Developer
+                </h1>
+
+                <p id="dashboardDescription">
+                    رحلتك التعليمية الذكية تبدأ هنا مع Masar AI
+                </p>
+
+                <div class="hero-buttons">
+
+                    <a href="#roadmap" class="btn">
+                        ابدأ التعلم 🚀
+                    </a>
+
+                    <a href="career.html" class="btn outline">
+                        جميع المسارات
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- RIGHT -->
+
+            <div class="progress-box">
+
+                <div class="progress-circle">
+
+                    <span id="progressPercent">
+                        0%
+                    </span>
+
+                </div>
+
+                <h3>
+                    نسبة الإنجاز
+                </h3>
+
+
+                <!-- Progress Bar -->
+
+                <div class="progress-bar">
+
+                    <div
+                        id="progressFill"
+                        class="progress-fill"
+                        style="width:0%;">
+
+                    </div>
+
+                </div>
+
+
+                <!-- Live Stats -->
+
+                <div class="dashboard-live-stats">
+
+                    <div class="live-card">
+
+                        <h2 id="completedLessons">
+                            0
+                        </h2>
+
+                        <span>
+                            مكتمل
+                        </span>
+
+                    </div>
+
+
+                    <div class="live-card">
+
+                        <h2 id="remainingLessons">
+                            0
+                        </h2>
+
+                        <span>
+                            متبقي
+                        </span>
+
+                    </div>
+
+
+                    <div class="live-card">
+
+                        <h2 id="totalLessons">
+                            0
+                        </h2>
+
+                        <span>
+                            الإجمالي
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+<!-- ==========================
+        USER STATS
+========================== -->
+
+<section class="dashboard-stats">
+
+    <div class="container">
+
+        <div class="stats-grid">
+
+            <!-- XP -->
+
+            <div class="stat-card">
+
+                <i class="fas fa-star"></i>
+
+                <h2 id="xpPoints">
+                    0 XP
+                </h2>
+
+                <p>
+                    نقاط الخبرة
+                </p>
+
+            </div>
+
+
+            <!-- LEVEL -->
+
+            <div class="stat-card">
+
+                <i class="fas fa-layer-group"></i>
+
+                <h2 id="userLevel">
+                    Explorer
+                </h2>
+
+                <p>
+                    المستوى الحالي
+                </p>
+
+            </div>
+
+
+            <!-- ACHIEVEMENTS -->
+
+            <div class="stat-card">
+
+                <i class="fas fa-trophy"></i>
+
+                <h2 id="achievementCount">
+                    0
+                </h2>
+
+                <p>
+                    الإنجازات
+                </p>
+
+            </div>
+
+
+            <!-- XP PROGRESS -->
+
+            <div class="stat-card">
+
+                <i class="fas fa-bolt"></i>
+
+                <h2>
+                    XP
+                </h2>
+
+                <div class="xp-bar">
+
+                    <div
+                        id="xpFill"
+                        class="xp-fill"
+                        style="width:0%;">
+
+                    </div>
+
+                </div>
+
+                <p>
+                    تقدم الخبرة
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+<!-- ==========================
+        USER PROFILE
+========================== -->
+
+<section class="dashboard-profile">
+
+    <div class="container">
+
+        <div class="profile-card">
+
+            <!-- AVATAR -->
+            <div class="profile-avatar">
+                👤
+            </div>
+
+            <!-- USER INFO -->
+            <div class="profile-info">
+
+                <h2 id="userName">
+                    مستخدم Masar AI
+                </h2>
+
+                <p id="userEmail">
+                    جاري تحميل البريد الإلكتروني...
+                </p>
+
+            </div>
+
+            <!-- USER LEVEL -->
+            <div class="profile-level">
+
+                <span>🏆</span>
+
+<h3 id="profileUserLevel">
+    Explorer
+</h3>
+            </div>
+
+            <!-- USER PROGRESS -->
+            <div class="profile-progress">
+
+                <div class="profile-stat">
+
+                    <span>
+                        📈 التقدم
+                    </span>
+
+                    <strong id="profileProgress">
+                        0%
+                    </strong>
+
+                </div>
+
+                <div class="profile-stat">
+
+                    <span>
+                        ⭐ XP
+                    </span>
+
+                    <strong id="profileXP">
+                        0 XP
+                    </strong>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+<!-- ==========================
+        DAILY MISSION
+========================== -->
+
+<section class="dashboard-section daily-mission-section">
+
+    <div class="container">
+
+        <h2>
+            🎯 مهمة اليوم
+        </h2>
+
+        <div
+            id="dailyMissionContainer"
+            class="daily-mission-container">
+
+            <!-- Daily Mission will be loaded dynamically -->
+
+        </div>
+
+    </div>
+
+</section>
+<!-- ==========================
+        ROADMAP
+========================== -->
+
+<section id="roadmap" class="dashboard-section">
+
+<div class="container">
+
+
+
+<h2>
+
+🛣️ خارطة التعلم
+
+</h2>
+
+
+
+
+<div id="roadmapContainer"
+class="roadmap-grid">
+
+
+
+</div>
+
+
+
+</div>
+
+
+</section>
+
+
+
+
+
+<!-- ==========================
+        COURSES
+========================== -->
+
+
+<section class="dashboard-section">
+
+
+<div class="container">
+
+
+
+<h2>
+
+🎓 الكورسات المقترحة
+
+</h2>
+
+
+
+
+<div id="coursesContainer"
+class="courses-grid">
+
+
+
+</div>
+
+
+
+</div>
+
+
+</section>
+
+
+
+
+
+
+<!-- ==========================
+        PROJECTS
+========================== -->
+
+
+<section class="dashboard-section">
+
+
+<div class="container">
+
+
+
+<h2>
+
+🚀 مشاريع للتطبيق
+
+</h2>
+
+
+
+
+<div id="projectsContainer"
+class="projects-grid">
+
+
+
+</div>
+
+
+
+</div>
+
+
+</section>
+
+<!-- ==========================
+        ACHIEVEMENTS
+========================== -->
+
+
+<section class="dashboard-section">
+
+
+<div class="container">
+
+
+
+<h2>
+
+🏆 الإنجازات
+
+</h2>
+
+
+
+
+<div class="achievements-grid">
+
+
+
+<div class="achievement-card">
+
+
+<i class="fas fa-medal"></i>
+
+
+<h3>
+
+أول خطوة
+
+</h3>
+
+
+<p>
+
+إكمال أول مرحلة من المسار
+
+</p>
+
+
+</div>
+
+
+
+
+
+<div class="achievement-card">
+
+
+<i class="fas fa-laptop-code"></i>
+
+
+<h3>
+
+أول مشروع
+
+</h3>
+
+
+<p>
+
+تطبيق المهارات بشكل عملي
+
+</p>
+
+
+</div>
+
+
+
+
+
+<div class="achievement-card">
+
+
+<i class="fas fa-award"></i>
+
+
+<h3>
+
+إكمال المسار
+
+</h3>
+
+
+<p>
+
+الحصول على شهادة Masar AI
+
+</p>
+
+
+</div>
+
+
+
+
+</div>
+
+
+
+</div>
+
+
+</section>
+
+<!-- ==========================
+        BADGES
+========================== -->
+
+<section class="dashboard-section">
+
+    <div class="container">
+
+        <h2>
+            🏅 الشارات
+        </h2>
+
+        <div
+            id="badgesContainer"
+            class="badges-grid">
+
+            <!-- Badges will be loaded dynamically -->
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- ==========================
+        CERTIFICATE
+========================== -->
+
+
+<section class="certificate-section">
+
+
+<div class="container">
+
+
+
+<div class="certificate-box">
+
+
+
+<i class="fas fa-certificate"></i>
+
+
+
+<h2>
+
+شهادة Masar AI
+
+</h2>
+
+
+
+
+<p>
+
+عند إكمال المسار بنسبة 100%
+يمكنك إصدار شهادة الإنجاز الخاصة بك.
+
+</p>
+
+
+
+
+<button id="certificateBtn"
+class="btn">
+
+📜 إصدار الشهادة
+
+</button>
+
+
+
+
+</div>
+
+
+
+</div>
+
+
+</section>
+
+
+
+
+<!-- ==========================
+        CERTIFICATE MODAL
+========================== -->
+
+<div id="certificateModal" class="certificate-modal">
+
+    <div class="certificate-modal-content">
+
+        <button
+            id="closeCertificate"
+            class="certificate-close">
+            ×
+        </button>
+
+        <div class="certificate-header">
+
+            <i class="fas fa-certificate"></i>
+
+            <h2>
+                🎓 شهادة Masar AI
+            </h2>
+
+            <p>
+                مبروك! لقد أكملت المسار التعليمي بنجاح.
+            </p>
+
+        </div>
+
+
+        <!-- ==========================
+                USER NAME
+        ========================== -->
+
+        <div class="certificate-form">
+
+            <label for="certificateUserName">
+                اسم المتعلم
+            </label>
+
+            <input
+                type="text"
+                id="certificateUserName"
+                placeholder="اكتب اسمك كما تريد أن يظهر على الشهادة"
+            >
+
+            <button
+                id="generateCertificate"
+                class="btn">
+
+                🎓 إنشاء الشهادة
+
+            </button>
+
+        </div>
+
+
+        <!-- ==========================
+                CERTIFICATE RESULT
+        ========================== -->
+
+        <div
+            id="certificateResult"
+            class="certificate-result"
+            style="display:none;">
+
+            <div class="certificate-paper">
+
+                <div class="certificate-icon">
+                    🏆
+                </div>
+
+                <h2>
+                    Masar AI
+                </h2>
+
+                <h3>
+                    شهادة إتمام المسار
+                </h3>
+
+                <p>
+                    تشهد منصة Masar AI بأن
+                </p>
+
+                <h1 id="certificateName">
+                    -
+                </h1>
+
+                <p>
+                    قد أتم بنجاح المسار التعليمي
+                </p>
+
+                <div
+                    id="certificateDate"
+                    class="certificate-date">
+                </div>
+
+                <div
+                    id="certificateID"
+                    class="certificate-id">
+                </div>
+
+            </div>
+
+
+            <!-- ==========================
+                    CERTIFICATE ACTIONS
+            ========================== -->
+
+            <div class="certificate-actions">
+
+                <button
+                    id="printCertificate"
+                    class="btn">
+
+                    🖨️ طباعة الشهادة
+
+                </button>
+
+                <button
+                    id="downloadCertificate"
+                    class="btn outline">
+
+                    📄 تحميل PDF
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ==========================
+        ACTION BUTTONS
+========================== -->
+
+
+<section class="career-buttons">
+
+
+<div class="container">
+
+
+<a href="career.html"
+class="btn">
+
+📚 العودة للمسارات
+
+</a>
+
+
+
+
+<a href="assessment.html"
+class="btn outline">
+
+🔄 إعادة الاختبار
+
+</a>
+
+
+
+<a href="index.html"
+class="btn outline">
+
+🏠 الرئيسية
+
+</a>
+
+
+
+</div>
+
+
+</section>
+
+
+
+
+
+
+
+<!-- ==========================
+        FOOTER
+========================== -->
+
+
+<footer>
+
+
+<div class="footer-content">
+
+
+<h2>
+
+Masar <span>AI</span>
+
+</h2>
+
+
+
+<p>
+
+Smart Career Learning Platform
+
+</p>
+
+
+
+</div>
+
+
+
+<p class="copyright">
+
+© 2026 Masar AI - All Rights Reserved
+
+</p>
+
+
+
+</footer>
+
+
+
+
+
+<!-- ==========================
+        SCRIPTS
+========================== -->
+
+
+<script type="module" src="js/career-data.js"></script>
+<script type="module" src="js/dashboard.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<script src="js/certificate.js"></script>
+<script src="js/script.js"></script>
+
+<script type="module" src="js/auth-guard.js"></script>
+<script type="module" src="js/logout.js"></script>
+<script type="module" src="js/user-profile.js"></script>
+<script type="module" src="js/dashboard-firebase.js"></script>
+</body>
+
+</html>
