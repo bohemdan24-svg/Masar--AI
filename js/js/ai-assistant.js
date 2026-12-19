@@ -239,13 +239,13 @@ function scrollToBottom() {
 // ==========================================
 
 async function generateResponse(question) {
-const historyText =
-    conversationHistory
-        .map(item =>
-            `${item.role}: ${item.message}`
-        )
-        .join("\n");
-    try {
+const historyText = conversationHistory
+    .slice(0, -1)
+    .map(item =>
+        `${item.role === "user" ? "المستخدم" : "Masar AI"}: ${item.message}`
+    )
+    .join("\n");
+        try {
 
 chatHistory.push({
     role: "user",
@@ -278,7 +278,11 @@ ${currentCareer?.roadmap?.join(" → ") || "غير متوفرة"}
 
 حالة التعلم الحالية:
 ${learningStatus}
+========================
+سجل المحادثة السابقة
+========================
 
+${historyText || "لا توجد محادثات سابقة."}
 المشاريع المقترحة:
 ${currentCareer?.projects?.join("، ") || "غير متوفرة"}
 
@@ -387,45 +391,10 @@ ${question}
             result.response;
 const text =
     response.text();
-
+saveToMemory("assistant", text);
 chatHistory.push({
     role: "model",
     text: text
-});
-// ==========================================
-// DELETE: حذف مهمة
-// ==========================================
-
-app.delete('/api/tasks/:id', async (req, res) => {
-
-    try {
-
-        const deletedTask =
-            await Task.findByIdAndDelete(
-                req.params.id
-            );
-
-        if (!deletedTask) {
-
-            return res.status(404).json({
-                message: 'المهمة غير موجودة'
-            });
-
-        }
-
-        res.status(200).json({
-            message: 'تم حذف المهمة بنجاح',
-            task: deletedTask
-        });
-
-    } catch (error) {
-
-        res.status(400).json({
-            message: error.message
-        });
-
-    }
-
 });
 return text;
 
