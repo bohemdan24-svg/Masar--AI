@@ -1985,7 +1985,9 @@ function App() {
     return localStorage.getItem("masarLoggedIn") === "true";
   });
   const [email, setEmail] = useState("");
-const [showForgotPassword, setShowForgotPassword] = useState(false);
+const [showForgotPassword, setShowForgotPassword] = useState(() => {
+  return Boolean(new URLSearchParams(window.location.search).get("resetToken"));
+});
 const [forgotPasswordEmail, setForgotPasswordEmail] = useState("");
 const [newPassword, setNewPassword] = useState("");
 const [confirmNewPassword, setConfirmNewPassword] = useState("");
@@ -3976,8 +3978,8 @@ return (
   <div className="app">
 
 
-{!isLoggedIn ? (
-  <div className="login-screen">
+{(!isLoggedIn || resetToken) ? (
+    <div className="login-screen">
     {resetToken ? (
       <>
         <h2>تعيين كلمة مرور جديدة 🔐</h2>

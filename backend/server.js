@@ -416,28 +416,40 @@ app.post("/api/auth/forgot-password", async (req, res) => {
 
 await user.save();
 
-const resetLink = `http://192.168.1.12:5173/?resetToken=${resetToken}`;
-await mailTransporter.sendMail({
-    from: process.env.EMAIL_USER,
-    to: user.email,
-    subject: "استعادة كلمة المرور - Masar AI",
-    text: `لتعيين كلمة مرور جديدة، افتح الرابط التالي خلال 15 دقيقة:\n\n${resetLink}\n\nإذا لم تطلب استعادة كلمة المرور، فتجاهل هذه الرسالة.`,
-    html: `
-        <div dir="rtl" style="font-family:Arial,sans-serif;line-height:1.8">
-            <h2>استعادة كلمة المرور - Masar AI</h2>
-            <p>اضغط على الزر التالي لتعيين كلمة مرور جديدة.</p>
-            <p>
-                <a href="${resetLink}"
-                   style="display:inline-block;padding:12px 20px;background:#2563eb;color:white;text-decoration:none;border-radius:8px">
-                    تعيين كلمة مرور جديدة
-                </a>
-            </p>
-            <p>صلاحية الرابط 15 دقيقة فقط.</p>
-            <p>إذا لم تطلب الاستعادة، فتجاهل الرسالة.</p>
-        </div>
-    `
+const resetLink = `https://masar-ai-production.up.railway.app/?resetToken=${resetToken}`;
+
+const resendResponse = await fetch("https://api.resend.com/emails", {
+    method: "POST",
+    headers: {
+        "Authorization": `Bearer ${process.env.RESEND_API_KEY}`,
+        "Content-Type": "application/json"
+    },
+    body: JSON.stringify({
+        from: "Masar AI <onboarding@resend.dev>",
+        to: [user.email],
+        subject: "استعادة كلمة المرور - Masar AI",
+        text: `لتعيين كلمة مرور جديدة، افتح الرابط التالي خلال 15 دقيقة:\n\n${resetLink}\n\nإذا لم تطلب استعادة كلمة المرور، فتجاهل هذه الرسالة.`,
+        html: `
+            <div dir="rtl" style="font-family:Arial,sans-serif;line-height:1.8">
+                <h2>استعادة كلمة المرور - Masar AI</h2>
+                <p>اضغط على الزر التالي لتعيين كلمة مرور جديدة.</p>
+                <p>
+                    <a href="${resetLink}"
+                       style="display:inline-block;padding:12px 20px;background:#2563eb;color:white;text-decoration:none;border-radius:8px">
+                        تعيين كلمة مرور جديدة
+                    </a>
+                </p>
+                <p>صلاحية الرابط 15 دقيقة فقط.</p>
+                <p>إذا لم تطلب الاستعادة، فتجاهل الرسالة.</p>
+            </div>
+        `
+    })
 });
 
+if (!resendResponse.ok) {
+    const resendError = await resendResponse.text();
+    throw new Error(`Resend API Error: ${resendError}`);
+}
 return res.status(200).json(successMessage);
     } catch (error) {
         console.error("❌ FORGOT PASSWORD ERROR:", error.message);
