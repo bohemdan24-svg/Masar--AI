@@ -2040,21 +2040,23 @@ setIsLoggedIn(true);
   }
 };
 
-const handleForgotPassword = async () => {
-  if (!email.trim()) {
+const handleForgotPassword = async (targetEmail = email) => {
+  if (!targetEmail.trim()) {
     alert("من فضلك اكتب بريدك الإلكتروني أولًا");
     return;
   }
 
   try {
     const response = await fetch(
-     "/api/auth/forgot-password",
+      "/api/auth/forgot-password",
       {
         method: "POST",
         headers: {
           "Content-Type": "application/json"
         },
-        body: JSON.stringify({ email })
+        body: JSON.stringify({
+          email: targetEmail.trim()
+        })
       }
     );
 
@@ -2071,7 +2073,6 @@ const handleForgotPassword = async () => {
     console.error(error);
   }
 };
-
 const handleResetPassword = async () => {
   if (!resetToken) {
     alert("رابط استعادة كلمة المرور غير صالح.");
@@ -4047,11 +4048,9 @@ return (
 
             <button
               type="button"
-              onClick={() => {
-                setEmail(forgotPasswordEmail);
-                handleForgotPassword();
-              }}
-            >
+onClick={() => {
+  handleForgotPassword(forgotPasswordEmail);
+}}            >
               إرسال رابط الاستعادة
             </button>
 
