@@ -398,7 +398,11 @@ app.post("/api/auth/forgot-password", async (req, res) => {
 
         const normalizedEmail = email.trim().toLowerCase();
         const user = await User.findOne({ email: normalizedEmail });
-
+console.log("FORGOT PASSWORD USER FOUND:", !!user);
+console.log(
+    "RESEND TEST EMAIL MATCH:",
+    user?.email?.trim().toLowerCase() === "bohemdan24@gmail.com"
+);
         if (!user) {
             return res.status(200).json(successMessage);
         }
